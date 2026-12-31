@@ -45,6 +45,17 @@
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.0.json",
    "sha256": "ee02588c77bf800945ec1bd3eb4f28360dd8b3e05f06d619df134f0d1cdb2d89"
+  },
+  {
+   "id": "com.jq.wechattest",
+   "name": "微信测试",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "测一下能不能注入",
+   "section": "Apps",
+   "app": "com.tencent.xin",
+   "file": "packages/com.jq.wechattest-1.0.json",
+   "sha256": "9e008d5829da3dfcead63ce2cddd0261566a2870dd9381a551c8a17306e7f0f8"
   }
  ],
  "icon": "icon.png"
