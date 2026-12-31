@@ -5,13 +5,13 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "2.2",
+   "version": "2.3",
    "author": "JQ",
    "description": "抖音去广告，界面清净点",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-2.2.json",
-   "sha256": "b2f418254de9e39f19f9e02a2009c58afab30aacd1a3709e8fb542fe02fabff3"
+   "file": "packages/com.jq.douyinlite-2.3.json",
+   "sha256": "acb7a073e3e9ec6cbfa2c4b0e3f7952d0b57406ef9720365ffcd224df9d6de13"
   },
   {
    "id": "com.jq.fanqielite",
