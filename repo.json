@@ -1,6 +1,6 @@
 {
  "name": "JQ源",
- "description": "JQ的jinsb插件源",
+ "description": "JQ的jinsb插件源。微信通道中断，插件代码一行都跑不了，jinsb 2.0.1也不行，等作者修。",
  "packages": [
   {
    "id": "com.jq.douyinlite",
