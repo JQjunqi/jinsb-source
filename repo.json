@@ -3,6 +3,16 @@
  "description": "JQ的jinsb插件源。JS插件先天弱势，等完整版吧。无所吊谓。",
  "packages": [
   {
+   "id": "com.jq.animfast",
+   "name": "动画加速",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "桌面动画快一点",
+   "section": "界面",
+   "file": "packages/com.jq.animfast-1.0.json",
+   "sha256": "b2979431bc530172b4d6b96f0a5a1fbcd7f6e0e52744c69b42b97b37e58dfe11"
+  },
+  {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
    "version": "3.3",
@@ -11,7 +21,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.3.json",
-   "sha256": "9a27ec84b4f16d3bf7aecdc65a0e66ee345a24d33bcbf6c2cb41d4d52b405814"
+   "sha256": "1633d5be28c5b04f27fa7e9db94a063bf73315fda61aab17b18a8bbdd6d0eac7"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +32,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "37814f69909347d25f09abc37433996703a216a0ebdf44532cb18b26e4565dfd"
+   "sha256": "f83f272b13b1261406b0b2fdb307b2773f9df2ddc63c8f21ee5c3de3942790de"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +43,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "559335a7b67449017dd3935c47b7b7693fb92d617ebe6bc96d95e51e68e6ad62"
+   "sha256": "58d80b02cbccad409c2929385805dd257aa52903df44a41e45586a34b17179d9"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,7 +54,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "6b32f78659aa4043057ac9a760df6a23c8f4b87cda8803a38754d147cfcf0824"
+   "sha256": "6ef8b5df1c95e715394550f1036d9029c19aabe517077be213f6fbc6de18faa3"
   },
   {
    "id": "com.jq.youtubelite",
@@ -55,7 +65,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.8.json",
-   "sha256": "24ae0f4688d16af94d5683102ff27fe94d362fc2a75b322e123d69f24aebce4a"
+   "sha256": "1472e76d498c792850b0ee3e70649281c327f35d4e79a5d3ba1d60c99acc0408"
   }
  ],
  "icon": "icon.png"
