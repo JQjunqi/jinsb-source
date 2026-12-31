@@ -22,6 +22,17 @@
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.1.json",
    "sha256": "0d677df3cb45d2ed4982bdbe7cd4781a90aed24bb46dabde8113d573b39ea823"
+  },
+  {
+   "id": "com.jq.wechatlite",
+   "name": "微信增强",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "后台保活/掉线提醒/本地改字/修改步数/防撤回/退群监测（注入官版，关App失效）",
+   "section": "Apps",
+   "app": "com.tencent.xin",
+   "file": "packages/com.jq.wechatlite-1.0.json",
+   "sha256": "de87a27d3d30b9207acabb4694fc0a22e918576f39a264bd4aeaf2983ee79d07"
   }
  ],
  "icon": "icon.png"
