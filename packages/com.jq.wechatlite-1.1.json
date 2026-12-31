@@ -1,0 +1,62 @@
+{
+ "id": "com.jq.wechatlite",
+ "name": "微信增强",
+ "version": "1.1",
+ "author": "JQ",
+ "description": "后台保活/掉线提醒/本地改字/修改步数/防撤回/退群监测（注入官版，关App失效）",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "keepalive",
+   "label": "后台保活",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dropalert",
+   "label": "保活掉线提醒",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "replacetext",
+   "label": "修改文字(本地显示)",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "replacerule",
+   "label": "改字规则 原文=改后",
+   "kind": "text",
+   "default": "吃饭了吗=你干啥去了"
+  },
+  {
+   "key": "steps",
+   "label": "修改步数",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "stepcount",
+   "label": "步数",
+   "kind": "slider",
+   "default": 30000,
+   "min": 0,
+   "max": 100000
+  },
+  {
+   "key": "antirevoke",
+   "label": "拦截消息撤回",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "quitgroup",
+   "label": "退群监测(日志)",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// 微信增强 v1.0 · JQ\n// 防撤回/步数/改字 hook 点来自 WeChatMulti/WeChatSimple（开源类名，未在真机8.0.80核对）\nlog(\"WeChatLite v1.0 start\");\nconst turns=[];\nfunction block(key,clsName,sel,val){\n  try{ if(pref(key)) always(clsName,sel,val); }\n  catch(e){ log(\"block err\",clsName,sel,String(e)); }\n}\n// 拦截消息撤回：onRevokeMsg: 直接不执行\nblock(\"antirevoke\",\"CMessageMgr\",\"onRevokeMsg:\",0);\n// 修改步数\ntry{\n  hook(\"WCDeviceStepObject\",\"m7StepCount\",(self,orig)=>{\n    if(pref(\"steps\")) return Math.floor(pref(\"stepcount\")||30000);\n    return orig(self);\n  });\n}catch(e){ log(\"steps hook err\",String(e)); }\n// 修改文字（本地改字显示，整串精确匹配，对方看到原文不变）\ntry{\n  hook(\"CMessageWrap\",\"m_nsContent\",(self,orig)=>{\n    const s=orig(self);\n    if(!pref(\"replacetext\")||!s) return s;\n    const rule=String(pref(\"replacerule\")||\"\");\n    const i=rule.indexOf(\"=\");\n    if(i>0 && s===rule.slice(0,i)) return rule.slice(i+1);\n    return s;\n  });\n}catch(e){ log(\"replace hook err\",String(e)); }\n// 后台保活+掉线提醒：通用 beginBackgroundTask 续命（未验证，JS桥不能传block，传nil试）\nlet bgTask=0, warned=false;\nfunction keepAliveTick(){\n  if(!pref(\"keepalive\")) return;\n  try{\n    const app=cls(\"UIApplication\").sharedApplication();\n    const remain=app.backgroundTimeRemaining();\n    if(pref(\"dropalert\") && remain<60 && remain>0 && !warned){\n      warned=true; log(\"保活掉线提醒: 后台剩余时间不足60秒\", remain);\n    }\n    if(remain>120) warned=false;\n    bgTask=app.beginBackgroundTaskWithName_expirationHandler_(\"JQKeepAlive\",0);\n    log(\"keepalive tick remain=\",remain,\"task=\",bgTask);\n  }catch(e){ log(\"keepalive err\",String(e)); }\n}\nevery(20,keepAliveTick); after(2,keepAliveTick);\n// 退群监测：无已验证iOS hook点，探针日志（候选方法，命中打日志，不改行为）\nfor(const [cn,sel] of [\n  [\"CGroupMgr\",\"onGroupMemberChanged:\"],\n  [\"CGroupMgr\",\"handleGroupMemberChange:\"],\n  [\"CMessageMgr\",\"onNewMsg:\"],\n]){\n  try{\n    hook(cn,sel,(self,orig,...args)=>{\n      if(pref(\"quitgroup\")) log(\"退群监测探针\",cn,sel,args.length);\n      return orig(self,...args);\n    });\n  }catch(e){ log(\"quit probe err\",cn,sel,String(e)); }\n}\n\nlog(\"WeChatLite v1.0 ready\");\n"
+}
