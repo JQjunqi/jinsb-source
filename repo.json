@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-2.9.json",
-   "sha256": "dc92ab7a016cf707dbe71acf2a67ce5dd5ff88d8a2b53581062284b3c365184d"
+   "sha256": "bcaccc561133b8523c0942c79ebe856fe3609702bf7e8430d51479c1248527d4"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "9b6084d3f1fb89834ea0cf03e929aa11c7ef6bf66c21c8beb9166332508628db"
+   "sha256": "afc83054b57c5b251ea8e9e40812d105d9a580325ef24d80b705c75bf58e9b52"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "691c6503afd03be910a1c2bdaa6628b9b7bfeb28e802125fd4da7f080d176ad0"
+   "sha256": "6eaa259b88b77743bebf841b899877898c5de29e96afd4a57435a181d3515fbd"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,7 +44,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "6b3f9ddf40131f9fcbcbf3bdfd1493247985e6dc40815551f452c4c62f9a516f"
+   "sha256": "5f30e3f200d6cd9b7b9d09512bc2c48e3401c9fc063a84aa6d8a4c21db3460dc"
   },
   {
    "id": "com.jq.youtubelite",
@@ -55,7 +55,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.2.json",
-   "sha256": "34cc144174f8c0c72c333e0e5504562a14cdab0c3503871a46179d77133f9f70"
+   "sha256": "d927dccef60b098fad2a389de03b58c02f34d79fc4b74bcf22a0ce61f8a99b94"
   }
  ],
  "icon": "icon.png"
