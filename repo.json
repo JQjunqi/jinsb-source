@@ -49,13 +49,13 @@
   {
    "id": "com.jq.wechattest",
    "name": "微信增强",
-   "version": "1.5",
+   "version": "1.6",
    "author": "JQ",
    "description": "微信增强",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-1.5.json",
-   "sha256": "98361f2a475202001c8b99ea03793aba6335667e2ae8242a47295419b7f9f451"
+   "file": "packages/com.jq.wechattest-1.6.json",
+   "sha256": "88fe14aa294f303e68e4a3f7b31b129e05c43f105a94c96de71c0b5aded4f1d9"
   },
   {
    "id": "com.jq.youtubelite",
@@ -66,7 +66,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.6.json",
-   "sha256": "5bd70fc5b923072b457f4b8d77b71915c2ca8fe94f498f429fa12baf95837ffb"
+   "sha256": "94acd4a613bcedfa08240239c109ea98538437cb190c9511d7eb68bed90d3943"
   }
  ],
  "icon": "icon.png"
