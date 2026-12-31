@@ -1,6 +1,6 @@
 {
  "name": "JQ源",
- "description": "JQ的jinsb插件源。微信通道中断，插件代码一行都跑不了，jinsb 2.0.1也不行，等作者修。",
+ "description": "JQ的jinsb插件源。JS插件先天弱势，等完整版吧。",
  "packages": [
   {
    "id": "com.jq.douyinlite",
@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "2a852a179d918ce8bd85d14aefc5def14e6b6dc1af8a187b5a53308798605ed6"
+   "sha256": "418618e0694749973cb901d579a7010e861005ddd3aa60593cb5addb57e5891d"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "61c3df7cd76b2af30a1480f1456846e3ea3c264fae812ddb4e9b17e2cbef7d16"
+   "sha256": "a57ccb9515d4e4e068c691dfd62f0b42029dc687a28cdebd6698f754014759a2"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "af8aefce9982fed9b37b6aca86f27b19695da227336fe27e871705902f0ad1b9"
+   "sha256": "8c59a43a4ba8b91e903b9c1ef4d062b3038f78f9c30a8cf787827d73077844ea"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,18 +44,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "cdf041af00ec4b5a6ab5d1f1c840d418020e475a6260422b908b07055a97f7da"
-  },
-  {
-   "id": "com.jq.wechattest",
-   "name": "微信增强",
-   "version": "3.2",
-   "author": "JQ",
-   "description": "微信增强",
-   "section": "Apps",
-   "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-3.2.json",
-   "sha256": "48c0af2c1ffb2448d5d87695a6cc19ba5205942c00128225cdc0dc0aad6ee56d"
+   "sha256": "5a3bc8a297b986837a9dbe062c5bdaa942aa6c32f849d6bb3185256de3c46b7b"
   },
   {
    "id": "com.jq.youtubelite",
@@ -66,7 +55,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.7.json",
-   "sha256": "1ae06e3d573cc6a8a74092794e6033c175b90fe05eb01d82c37d3933956a460a"
+   "sha256": "4bf366bb905ae15b7ab86f6de243045e308ca879e61f391ff170855e1c326519"
   }
  ],
  "icon": "icon.png"
