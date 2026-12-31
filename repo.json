@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "f442018e58648345ab54cf9d9f6a68208a776d97a89462df11060bc54e835fc6"
+   "sha256": "c3043984bbf804ff63941d67fab1542e9096b9bf14fe51b87b1b13ccacafdf00"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "c6700f22567aa4920af36ebad2b7af1f60d795bd461189870c54bba3805e31bf"
+   "sha256": "b241e102ae9affc2a1c505257dfe6cc30926a6a10d0565f53a4864ea0cbb2727"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "48d9463ecfc180d3cb61d9b8a9e7a7d958fe9acdc459fdaf37aac74f99a8c2ee"
+   "sha256": "749dba34f81354a458011dc2ec4026a095bd8ab1dab5d6451fcbe338d37fd013"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,29 +44,29 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "e66ee617aa6bbefdf4ac9e53edb5d0c46527bc6596ca5f310e90215060d18a16"
+   "sha256": "cdaa60ca8c880433d039748e886edc82707fd725b7d898a2baad1e6844d9d0a8"
   },
   {
    "id": "com.jq.wechattest",
    "name": "微信增强",
-   "version": "2.8",
+   "version": "2.9",
    "author": "JQ",
    "description": "微信增强",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-2.8.json",
-   "sha256": "e5b39cfc909c5c96b63677a4f14e31ae0d2faa7c027c4ff55ceced37ae00c09f"
+   "file": "packages/com.jq.wechattest-2.9.json",
+   "sha256": "f31971da52cd690984545b4f36de69819f8b91d48806e4a3051a3b8eba7f2ea1"
   },
   {
    "id": "com.jq.youtubelite",
    "name": "YouTube净化",
-   "version": "1.6",
+   "version": "1.7",
    "author": "JQ",
    "description": "YouTube去广告",
    "section": "Apps",
    "app": "com.google.ios.youtube",
-   "file": "packages/com.jq.youtubelite-1.6.json",
-   "sha256": "c47f9025067a37a0d729de1866fbff22b447eccac521e91af2e1babf418b574a"
+   "file": "packages/com.jq.youtubelite-1.7.json",
+   "sha256": "0c884d564b8e0785829c82751c5b5e47c39d783e66123c4b92ffdbe0d5cf5e95"
   }
  ],
  "icon": "icon.png"
