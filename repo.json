@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.1.json",
-   "sha256": "46372dcc83794ef5e0c6c2052d8c473697bc26a7ac66cb44ceaf700d025c4612"
+   "sha256": "9ec9429b63f09dbd4475272e151db35426060de220b49d70f2e913083f0f53fe"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "6c244e18c28633735f21730fb62969e875aee05f8133f290d59211eef7ef2481"
+   "sha256": "f9d985f88c83710a16d30f4c4560e21ac75863e715ed1d814b62b0f5e296cfa5"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "d0644ac47ed8f0760589cc655aa00a8c9419af08dac89d4658d6296ae5fc8194"
+   "sha256": "cf8f8bf90fb7770ce8f38c4bd8e2062f9a37736396688631472df6378816473d"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,18 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "bfaf0ee436c7593b10756d5404e4f3ad7ebc33d81240f99e61720c0a0b92c1f9"
+   "sha256": "7e2c6ac726a024d4a58877e58d30db187ab14fd7ed45ea6b78f5388626ad7126"
   },
   {
    "id": "com.jq.youtubelite",
    "name": "YouTube净化",
-   "version": "1.4",
+   "version": "1.5",
    "author": "JQ",
    "description": "YouTube去广告",
    "section": "Apps",
    "app": "com.google.ios.youtube",
-   "file": "packages/com.jq.youtubelite-1.4.json",
-   "sha256": "bf7e5e408d0bdce8fa51082d80f3433360aff84bc6b087574a2ac36cc4e60966"
+   "file": "packages/com.jq.youtubelite-1.5.json",
+   "sha256": "4fddc1a06249fb8197af34b858c14ed90695f4ce4d7142340b0b0813448fbaf6"
   }
  ],
  "icon": "icon.png"
