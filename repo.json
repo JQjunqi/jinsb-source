@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "c517a0ff5d6315b50a7a325f87a623ef1dfdd7573e35355c09eda553dca85959"
+   "sha256": "7654394ab307a2f2bc88d888f883e6629a399789e91bdb9e4d3bc613db06e585"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "d52b08578a6f0f89a52aeae218c06448a913dcc336321daf005f6caa087618f7"
+   "sha256": "a3c3b635a7d935efc6166bdd0f9abe6d4aa01a4b41c3b7db300e08f824f5fbab"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "326eff65a6a435ed95346ae974faf13d8b8e1a7aadea7bd1a917b2816f724ab0"
+   "sha256": "3e23e08b2fc28c4cef56315e816c0ecdfdc4c0b829a634c0bc69a13d2077f42a"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,7 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "250b65a4d87d3a68f527290acdf2ad0ba1a17019fd56c7dd565a4ca9056bec3d"
+   "sha256": "48d41fe4910ee0d3e9202a9cd4c02275adf16ff07a1d916075e864469e3e7801"
+  },
+  {
+   "id": "com.jq.wechattest",
+   "name": "微信测试",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "测注入",
+   "section": "Apps",
+   "app": "com.tencent.xin",
+   "file": "packages/com.jq.wechattest-1.0.json",
+   "sha256": "4b4ffb320366a1bed4f91be87ca3e0527d25b63b54ca456c1eaa54048f7b6bd2"
   },
   {
    "id": "com.jq.youtubelite",
@@ -55,7 +66,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.6.json",
-   "sha256": "a8f6f0c194a536efb3af568de6cc023f8da5601f5dfce6fadba54218b6b270f6"
+   "sha256": "aa10e73595ed07ade9f3aaeaaf654d8f752d9517e250e73223aa7f84e349d58e"
   }
  ],
  "icon": "icon.png"
