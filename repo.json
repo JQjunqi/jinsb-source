@@ -36,6 +36,17 @@
    "sha256": "41de252637eca153232110b9dddddee5df866af591b455341cfe6545e5527586"
   },
   {
+   "id": "com.jq.spotifylite",
+   "name": "Spotify净化",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "Spotify净化：隐藏Premium推广/Canvas/Storyline、深色弹窗、音频广告静音尝试、复制当前歌曲。注意：Premium是服务端校验，本地插件变不出真会员，音质/离线下载做不了。署名 JQ",
+   "section": "Apps",
+   "app": "com.spotify.client",
+   "file": "packages/com.jq.spotifylite-1.0.json",
+   "sha256": "ee02588c77bf800945ec1bd3eb4f28360dd8b3e05f06d619df134f0d1cdb2d89"
+  },
+  {
    "id": "com.jq.zuimeilite",
    "name": "最美壁纸净化",
    "version": "1.3",
