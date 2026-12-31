@@ -27,13 +27,13 @@
   {
    "id": "com.jq.qimaolite",
    "name": "七猫净化",
-   "version": "1.0",
+   "version": "1.1",
    "author": "JQ",
-   "description": "七猫小说去广告：开屏/阅读页/弹窗插屏/视频/信息流横幅，隐藏章末卡片。放行load只拦show并补发回调，EnterPainting过渡广告页需手动关。署名 JQ",
+   "description": "七猫小说去广告：开屏/阅读页（含段落内嵌广告卡）/弹窗插屏/视频/信息流横幅，隐藏章末卡片。放行load只拦show并补发回调，EnterPainting过渡广告页需手动关。署名 JQ",
    "section": "Apps",
    "app": "com.yueyou.cyreader",
-   "file": "packages/com.jq.qimaolite-1.0.json",
-   "sha256": "00b436f2e5105cbc39730ad849c49fe2b150c205197447eccd81e0643f377046"
+   "file": "packages/com.jq.qimaolite-1.1.json",
+   "sha256": "41de252637eca153232110b9dddddee5df866af591b455341cfe6545e5527586"
   },
   {
    "id": "com.jq.zuimeilite",
