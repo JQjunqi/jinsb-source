@@ -5,13 +5,13 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "3.2",
+   "version": "3.3",
    "author": "JQ",
    "description": "抖音去广告",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "51ef8acf3dfa28ba0e5615a5203ccfc55a3a82f9638caf18e864fb2ddeab8b75"
+   "file": "packages/com.jq.douyinlite-3.3.json",
+   "sha256": "9a27ec84b4f16d3bf7aecdc65a0e66ee345a24d33bcbf6c2cb41d4d52b405814"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "451e844bea2e95e0b834223d21d2cb61b5dd7d2c15ebd42c4be01d97c6e00685"
+   "sha256": "37814f69909347d25f09abc37433996703a216a0ebdf44532cb18b26e4565dfd"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "ef559ed49be92e171862f795691d43359d83855dd1b701644de7371718b81a90"
+   "sha256": "559335a7b67449017dd3935c47b7b7693fb92d617ebe6bc96d95e51e68e6ad62"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,18 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "f81fb7d07fefa63e397c0455dafd235a5ddae0b55bfcc10cafb5cd4e7cc59148"
+   "sha256": "6b32f78659aa4043057ac9a760df6a23c8f4b87cda8803a38754d147cfcf0824"
   },
   {
    "id": "com.jq.youtubelite",
    "name": "YouTube净化",
-   "version": "1.7",
+   "version": "1.8",
    "author": "JQ",
    "description": "YouTube去广告",
    "section": "Apps",
    "app": "com.google.ios.youtube",
-   "file": "packages/com.jq.youtubelite-1.7.json",
-   "sha256": "2b3078ec7d486d022dda311de730e8a7a6a4774ee14f77e92055dae5a8899e6a"
+   "file": "packages/com.jq.youtubelite-1.8.json",
+   "sha256": "24ae0f4688d16af94d5683102ff27fe94d362fc2a75b322e123d69f24aebce4a"
   }
  ],
  "icon": "icon.png"
