@@ -11,6 +11,17 @@
    "section": "Dock",
    "file": "packages/com.jq.dockreflect-4.1.json",
    "sha256": "d697ee7d51b0154a4e14ef3843a11a98401a748b14403761caf3841d91f1925b"
+  },
+  {
+   "id": "com.jq.fanqielite",
+   "name": "番茄净化",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "番茄小说去广告：开屏/阅读页/弹窗/视频贴片，隐藏发帖按钮",
+   "section": "应用",
+   "app": "com.dragon.read",
+   "file": "packages/com.jq.fanqielite-1.0.json",
+   "sha256": "f0568005958a7d26c6ece47bdb8d125a0fc50640c656fc24ba8f2b50abf9707c"
   }
  ],
  "icon": "icon.png"
