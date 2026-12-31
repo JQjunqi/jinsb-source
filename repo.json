@@ -5,12 +5,12 @@
   {
    "id": "com.jq.animfast",
    "name": "动画加速",
-   "version": "1.0",
+   "version": "1.1",
    "author": "JQ",
    "description": "桌面动画快一点",
    "section": "界面",
-   "file": "packages/com.jq.animfast-1.0.json",
-   "sha256": "b2979431bc530172b4d6b96f0a5a1fbcd7f6e0e52744c69b42b97b37e58dfe11"
+   "file": "packages/com.jq.animfast-1.1.json",
+   "sha256": "9431b994dc26ee1a836c6a90bbb2347a3052e80deb8a037128befceafaa2539a"
   },
   {
    "id": "com.jq.douyinlite",
@@ -21,7 +21,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.3.json",
-   "sha256": "1633d5be28c5b04f27fa7e9db94a063bf73315fda61aab17b18a8bbdd6d0eac7"
+   "sha256": "0e23aa5019532671fb2d23d7861c86869833a5d7c46f29e62fa4e4074b3c694e"
   },
   {
    "id": "com.jq.fanqielite",
@@ -32,7 +32,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "f83f272b13b1261406b0b2fdb307b2773f9df2ddc63c8f21ee5c3de3942790de"
+   "sha256": "7c3b628111c547c5a70e1886cfdf18ed746d2be399901a6666943d5d2859b4eb"
   },
   {
    "id": "com.jq.qimaolite",
@@ -43,7 +43,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "58d80b02cbccad409c2929385805dd257aa52903df44a41e45586a34b17179d9"
+   "sha256": "5b9bf63feea27555bfb2ad9021301d7dc43fc03556ea0864511e06afc277cfc0"
   },
   {
    "id": "com.jq.spotifylite",
@@ -54,7 +54,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "6ef8b5df1c95e715394550f1036d9029c19aabe517077be213f6fbc6de18faa3"
+   "sha256": "43c6906706361b8c699f0ec2ca5c0901ac15ccc85dbd4e040bf142c2e0f632e8"
   },
   {
    "id": "com.jq.youtubelite",
@@ -65,7 +65,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.8.json",
-   "sha256": "1472e76d498c792850b0ee3e70649281c327f35d4e79a5d3ba1d60c99acc0408"
+   "sha256": "5ec5c3b6195e15d490a334f2a5200f8df93e2daf2e59d69f4f46a4da76688c10"
   }
  ],
  "icon": "icon.png"
