@@ -38,13 +38,13 @@
   {
    "id": "com.jq.zuimeilite",
    "name": "最美壁纸净化",
-   "version": "1.2",
+   "version": "1.3",
    "author": "JQ",
    "description": "最美壁纸去广告：开屏/弹窗插屏/信息流/横幅/视频，AnyThink聚合+各渠道SDK拦截",
    "section": "Apps",
    "app": "com.iwall.bizhi",
-   "file": "packages/com.jq.zuimeilite-1.2.json",
-   "sha256": "fde20174add8d5adda3572ac9fa231196e8b82c35dfb5c635c4c4d3e205965be"
+   "file": "packages/com.jq.zuimeilite-1.3.json",
+   "sha256": "371ed0b37c4a1bff36200a07498d0604a09e1ab39b22dcb2331190e4268bba7c"
   }
  ],
  "icon": "icon.png"
