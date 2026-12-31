@@ -1,0 +1,24 @@
+{
+ "id": "com.jq.wechattest",
+ "name": "微信测试",
+ "version": "1.0",
+ "author": "JQ",
+ "description": "排查用极简测试插件：只打日志，不改任何功能。用来判断微信注入失败是 jinsb 连接问题还是插件代码问题。署名 JQ",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "note_wechattest",
+   "kind": "note",
+   "title": "微信测试 v1.0 · JQ（排查用极简插件，只打日志不改功能；注入后看日志有没有 WeChatTest start）"
+  },
+  {
+   "default": true,
+   "key": "test",
+   "kind": "switch",
+   "label": "测试开关",
+   "title": "测试开关"
+  }
+ ],
+ "script": "// 微信测试 v1.0 · JQ\n// jinsb 应用插件（com.tencent.xin），开关在 jinsb「应用」标签里。\n// 排查用极简插件：只打日志 + 一个无参方法 hook（打日志后 orig() 透传），不改任何功能。\n// 目的：判断微信注入失败到底是 jinsb 连接问题还是插件代码问题。\n// - 注入后日志出现 \"WeChatTest v1.0 start\" = 连接通、JS 跑起来了，之前是插件代码问题。\n// - 连 start 都没有 = JS 根本没进微信进程，是 jinsb 连接问题。\n// JS 桥约定：hook 回调 orig() 不带参 = 原参数透传。\nlog(\"WeChatTest v1.0 start\");\n\ntry{\n  log(\"WeChatTest pref test =\", pref(\"test\") ? \"on\" : \"off\");\n}catch(e){\n  log(\"WeChatTest pref err\", String(e));\n}\n\nif(pref(\"test\")){\n  try{\n    var count = 0;\n    var ok = hook(\"UIViewController\", \"viewDidLoad\", function(self, orig){\n      if(count < 20){\n        count++;\n        try{ log(\"WeChatTest viewDidLoad\", String(self.class())); }\n        catch(e){ log(\"WeChatTest viewDidLoad\"); }\n      }\n      orig();\n    });\n    log(\"WeChatTest hook viewDidLoad\", ok ? \"ok\" : \"failed\");\n  }catch(e){\n    log(\"WeChatTest hook err\", String(e));\n  }\n} else {\n  log(\"WeChatTest test switch off, no hook installed\");\n}\n\nlog(\"WeChatTest v1.0 loaded\");\n"
+}
