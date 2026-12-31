@@ -10,7 +10,7 @@
    "description": "Dock背景透明，图标下方带倒影，老款iOS的味道。",
    "section": "Dock",
    "file": "packages/com.jq.dockreflect-1.0.json",
-   "sha256": "1236c1461ca55876089d9fcbf558089207696c254d47e9d5f6c9d334a88f86ba"
+   "sha256": "c5c0a2898107908a4bf6ff79d9297bfbc815709181cb02414f257bdf9697ce5b"
   }
  ],
  "icon": "icon.png"
