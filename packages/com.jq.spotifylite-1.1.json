@@ -1,0 +1,68 @@
+{
+ "id": "com.jq.spotifylite",
+ "name": "Spotify净化",
+ "version": "1.1",
+ "author": "JQ",
+ "description": "藏推广，广告静音",
+ "section": "Apps",
+ "app": "com.spotify.client",
+ "prefs": [
+  {
+   "default": true,
+   "key": "hidePromo",
+   "kind": "switch",
+   "label": "隐藏Premium推广",
+   "title": "隐藏Premium推广横幅"
+  },
+  {
+   "default": true,
+   "key": "hideCanvas",
+   "kind": "switch",
+   "label": "隐藏Canvas/Storyline",
+   "title": "隐藏Canvas短视频/Storyline卡片"
+  },
+  {
+   "default": true,
+   "key": "darkPopups",
+   "kind": "switch",
+   "label": "深色弹窗",
+   "title": "弹窗深色背景"
+  },
+  {
+   "default": false,
+   "key": "adMute",
+   "kind": "switch",
+   "label": "音频广告静音(尝试)",
+   "title": "【尝试·默认关】音频广告时静音（会临时改系统音量，广告结束恢复）"
+  },
+  {
+   "default": false,
+   "key": "copyNowPlaying",
+   "kind": "switch",
+   "label": "复制当前歌曲",
+   "title": "【默认关】切歌时复制歌名-歌手到剪贴板"
+  },
+  {
+   "default": false,
+   "key": "blockPremiumRow",
+   "kind": "switch",
+   "label": "拦截Premium设置行",
+   "title": "【排查·默认关】点设置里Premium行不跳转（改完重新注入）"
+  },
+  {
+   "default": false,
+   "key": "mod_present",
+   "kind": "switch",
+   "label": "拦截推广弹窗页",
+   "title": "【排查·默认关】拦截Premium推广弹窗页（改完重新注入）"
+  },
+  {
+   "default": false,
+   "key": "likedSongsRow",
+   "kind": "switch",
+   "label": "艺人页已喜欢歌曲行",
+   "title": "【尝试·默认关】艺人页加已喜欢歌曲行（改完重新注入）"
+  }
+ ],
+ "script": "// Spotify净化 v1.0 · JQ\n// jinsb 应用插件（com.spotify.client），开关在 jinsb「应用」标签里。\n// 参考开源 EeveeSpotifyReborn（whoeevee，GPL-3.0）公开源码文本的类名/hook 点，未复制其代码：\n// - DarkPopUps: EncoreConsumerMobile_Wrappers.PopUpPresentableContainer / SPTEncorePopUpContainer\n// - ServerSidedReminder: _TtC15Settings_ECMKit30ListRowInteractionListenerView\n// - LikedSongsEnabler: HUBViewModelBuilderImplementation addJSONDictionary:\n// 现实边界：Eevee/Spotilife 的 Premium 是启动时改用户数据（bootstrap/protobuf、offline.bnk），\n// jinsb 是运行中注入、JS 桥改不了网络数据和启动缓存，所以真 Premium/无广告播放/高音质/\n// 离线下载/歌词替换都做不了，不放假开关。本插件只做 UI 净化 + 广告静音尝试。\n// JS 桥约定：hook 回调 orig() 无参 = 原参数透传；orig(a,b) 只覆盖前两个参数。\n// 危险全局 hook（present 过滤）默认关、显式打开才装，改完重新注入生效。\nlog(\"SpotifyLite v1.0 start\");\n\nfunction moduleRun(name, fn) { try { fn(); log(\"module ok\", name); } catch (e) { log(\"module disabled\", name, String(e)); } }\nfunction className(o) { try { return String(o.class()); } catch (e) { return \"\"; } }\nfunction addrKey(o) { try { var s = String(o); var m = s.match(/0x[0-9a-fA-F]+/); return m ? m[0] : s; } catch (e) { return \"\"; } }\nfunction safeCall(o, sel) { if (!o) return null; try { if (o.respondsToSelector_ && !o.respondsToSelector_(sel)) return null; } catch (e) {} try { return o.call(sel); } catch (e) { return null; } }\nfunction safeStr(o, sel) { var v = safeCall(o, sel); return v == null ? \"\" : String(v); }\n\nvar installed = {};\nfunction installHook(clsName, sel, fn) {\n  var key = clsName + \"|\" + sel; if (installed[key]) return true;\n  try { if (!cls(clsName)) { log(\"hook class missing, skip\", clsName); return false; } } catch (e) { return false; }\n  try { if (hook(clsName, sel, fn)) { installed[key] = 1; return true; } } catch (e) { log(\"hook err\", clsName, sel, String(e)); }\n  return false;\n}\n\n// 只恢复被我们隐藏过的视图\nvar hiddenByUs = {};\nfunction hideByUs(v) { if (!v) return; hiddenByUs[addrKey(v)] = 1; try { v.setHidden_(1); } catch (e) {} }\nfunction restoreIfHiddenByUs(v) {\n  if (!v) return; var k = addrKey(v);\n  if (hiddenByUs[k]) { delete hiddenByUs[k]; try { v.setHidden_(0); } catch (e) {} }\n}\n\n// ---------- UI 净化 sweep：走窗口视图树，按文案/类名隐藏推广与 Canvas ----------\nvar PROMO_WORDS = [\"try premium\", \"get premium\", \"upgrade to premium\", \"go premium\",\n  \"premium 试用\", \"升级 premium\", \"开通 premium\", \"试用 premium\", \"获取 premium\"];\nfunction isPromoText(t) {\n  if (!t) return false; var s = String(t).toLowerCase();\n  for (var i = 0; i < PROMO_WORDS.length; i++) if (s.indexOf(PROMO_WORDS[i]) >= 0) return true;\n  return false;\n}\nfunction isCanvasClass(cn) {\n  return cn.indexOf(\"Canvas\") >= 0 || cn.indexOf(\"Storyline\") >= 0 || cn.indexOf(\"Genius\") >= 0;\n}\nfunction viewHeight(v) {\n  try { var f = v.frame(); return f && f.size ? Number(f.size.height) : 0; } catch (e) { return 0; }\n}\nvar sweepNodes = 0;\nfunction walk(v, depth) {\n  if (!v || depth > 14 || sweepNodes > 3000) return;\n  sweepNodes++;\n  try {\n    var cn = className(v);\n    var wantHide = false;\n    if (pref(\"hideCanvas\") && isCanvasClass(cn)) wantHide = true;\n    if (!wantHide && pref(\"hidePromo\")) {\n      var t = safeStr(v, \"accessibilityLabel\") || safeStr(v, \"text\");\n      if (isPromoText(t)) {\n        // 推广文案多在小横幅里：隐藏它往上两级内高度<180 的祖先，连横幅一起收掉；\n        // 找不到就只隐藏文案本身，宁可留空白不误伤大页面。\n        var target = v, cur = v;\n        for (var i = 0; i < 2; i++) {\n          var sup = safeCall(cur, \"superview\"); if (!sup) break;\n          var h = viewHeight(sup);\n          if (h > 0 && h < 180) target = sup; else break;\n          cur = sup;\n        }\n        hideByUs(target);\n        return;\n      }\n    }\n    if (wantHide) { hideByUs(v); return; }\n    restoreIfHiddenByUs(v);\n    var subs = null; try { subs = v.subviews(); } catch (e) {}\n    if (subs) for (var j = 0; j < subs.length; j++) walk(subs[j], depth + 1);\n  } catch (e) {}\n}\nfunction sweep() {\n  if (!pref(\"hidePromo\") && !pref(\"hideCanvas\")) return;\n  sweepNodes = 0;\n  try {\n    var wins = views(\"UIWindow\");\n    for (var i = 0; i < wins.length; i++) walk(wins[i], 0);\n  } catch (e) { log(\"sweep err\", String(e)); }\n}\n\n// ---------- 深色弹窗（Eevee DarkPopUps 的类名，简化实现） ----------\nfunction installDarkPopups() {\n  [\"EncoreConsumerMobile_Wrappers.PopUpPresentableContainer\", \"SPTEncorePopUpContainer\"].forEach(function (cn) {\n    installHook(cn, \"viewDidAppear:\", function (self, orig) {\n      var r = orig();\n      try {\n        if (pref(\"darkPopups\")) {\n          var cv = safeCall(self, \"containedView\");\n          var uv = cv ? safeCall(cv, \"uiView\") : null;\n          if (uv) uv.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(0.14, 0.14, 0.14, 1));\n        }\n      } catch (e) { log(\"dark popup err\", String(e)); }\n      return r;\n    });\n  });\n}\n\n// ---------- 设置里 Premium 行拦截（默认关，显式开才装） ----------\nfunction installBlockPremiumRow() {\n  if (pref(\"blockPremiumRow\") !== true) { log(\"premium row module off, skip install\"); return; }\n  installHook(\"_TtC15Settings_ECMKit30ListRowInteractionListenerView\", \"performAction\", function (self, orig) {\n    try {\n      var subs = self.subviews();\n      var label = subs && subs.length ? safeStr(subs[0], \"accessibilityLabel\") : \"\";\n      if (label && label.slice(-7) === \"Premium\") { log(\"premium row blocked\", label); return; }\n    } catch (e) {}\n    return orig();\n  });\n}\n\n// ---------- 推广弹窗页 present 过滤（危险全局 hook，默认关，显式开才装） ----------\nfunction installPresentFilter() {\n  if (pref(\"mod_present\") !== true) { log(\"present module off, skip install\"); return; }\n  installHook(\"UIViewController\", \"presentViewController:animated:completion:\", function (self, orig, vc) {\n    var cn = vc ? className(vc) : \"\";\n    var isPromo = cn.indexOf(\"Premium\") >= 0 || cn.indexOf(\"Upsell\") >= 0 || cn.indexOf(\"Paywall\") >= 0;\n    if (!isPromo) return orig();\n    log(\"present promo vc\", cn);\n    orig(vc, 0);\n    after(0.08, function () {\n      try {\n        if (safeCall(vc, \"presentingViewController\") && !safeCall(vc, \"presentedViewController\")) {\n          vc.call(\"dismissViewControllerAnimated:completion:\", 0, null);\n          log(\"present promo vc dismissed\", cn);\n        }\n      } catch (e) { log(\"present dismiss err\", String(e)); }\n    });\n  });\n}\n\n// ---------- 艺人页已喜欢歌曲行（尝试，默认关；字典结构对不上就原样放行） ----------\nfunction installLikedSongsRow() {\n  if (pref(\"likedSongsRow\") !== true) { log(\"liked songs module off, skip install\"); return; }\n  installHook(\"HUBViewModelBuilderImplementation\", \"addJSONDictionary:\", function (self, orig, dict) {\n    try {\n      if (dict && String(dict.objectForKey_(\"id\")) === \"artist-entity-view\") {\n        var body = dict.objectForKey_(\"body\");\n        if (body && body.length) {\n          for (var i = 0; i < body.length; i++) {\n            if (String(body[i].objectForKey_(\"id\")) === \"artist-entity-view-top-tracks-combined\") {\n              var row = cls(\"NSMutableDictionary\").dictionary();\n              row.setObject_forKey_(\"artist-entity-view-liked-tracks-row\", \"id\");\n              var text = cls(\"NSMutableDictionary\").dictionary();\n              text.setObject_forKey_(\"Liked Songs\", \"title\");\n              row.setObject_forKey_(text, \"text\");\n              var newBody = cls(\"NSMutableArray\").arrayWithArray_(body);\n              newBody.insertObject_atIndex_(row, i);\n              var m = dict.mutableCopy();\n              m.setObject_forKey_(newBody, \"body\");\n              log(\"liked songs row inserted\");\n              return orig(m);\n            }\n          }\n        }\n      }\n    } catch (e) { log(\"liked songs err\", String(e)); }\n    return orig();\n  });\n}\n\n// ---------- 当前播放检测：广告静音尝试 + 复制当前歌曲 ----------\nvar mutedByUs = false, savedVolume = null, volumeSlider = null, lastCopied = \"\";\nfunction getVolumeSlider() {\n  if (volumeSlider) return volumeSlider;\n  try {\n    var mpv = cls(\"MPVolumeView\").alloc().initWithFrame_([-100, -100, 10, 10]);\n    var subs = mpv.subviews();\n    if (subs) for (var i = 0; i < subs.length; i++) {\n      if (className(subs[i]).indexOf(\"Slider\") >= 0) { volumeSlider = subs[i]; break; }\n    }\n  } catch (e) { log(\"volume slider err\", String(e)); }\n  return volumeSlider;\n}\nfunction setSystemVolume(v) {\n  var s = getVolumeSlider(); if (!s) return false;\n  try { s.setValue_animated_(v, 0); s.sendActionsForControlEvents_(4096); return true; } catch (e) { return false; }\n}\nfunction nowPlaying() {\n  try {\n    var info = cls(\"MPNowPlayingInfoCenter\").defaultCenter().nowPlayingInfo();\n    if (!info) return null;\n    return {\n      title: String(info.objectForKey_(\"title\") || \"\"),\n      artist: String(info.objectForKey_(\"artist\") || \"\"),\n      album: String(info.objectForKey_(\"albumTitle\") || \"\")\n    };\n  } catch (e) { return null; }\n}\nfunction isAd(np) {\n  if (!np) return false;\n  var s = (np.title + \" \" + np.artist + \" \" + np.album).toLowerCase();\n  return s.indexOf(\"advertisement\") >= 0 || s.indexOf(\"spotify ad\") >= 0 ||\n    np.title === \"广告\" || np.artist === \"广告\";\n}\nfunction tick() {\n  try {\n    var np = nowPlaying();\n    if (pref(\"copyNowPlaying\") && np && np.title && !isAd(np)) {\n      var line = np.title + (np.artist ? \" - \" + np.artist : \"\");\n      if (line !== lastCopied) {\n        lastCopied = line;\n        try { cls(\"UIPasteboard\").generalPasteboard().setString_(line); log(\"copied now playing\", line); } catch (e) {}\n      }\n    }\n    if (pref(\"adMute\") && isAd(np) && !mutedByUs) {\n      var s = getVolumeSlider();\n      if (s) {\n        try { savedVolume = Number(s.value()); } catch (e) { savedVolume = null; }\n        if (setSystemVolume(0)) { mutedByUs = true; log(\"ad detected, muted\", np.title); }\n      } else log(\"ad detected but no volume slider\");\n    } else if (mutedByUs && (!pref(\"adMute\") || !isAd(np))) {\n      if (savedVolume != null) setSystemVolume(savedVolume);\n      mutedByUs = false; savedVolume = null;\n      log(\"ad ended, volume restored\");\n    }\n  } catch (e) { log(\"tick err\", String(e)); }\n  after(2, tick);\n}\n\n// ---------- 兼容性检测 ----------\nfunction compat() {\n  var names = [\"SPTFreeTierArtistHubRemoteURLResolver\", \"HUBViewModelBuilderImplementation\",\n    \"SPTEncoreLabel\", \"EncoreConsumerMobile_Wrappers.PopUpPresentableContainer\",\n    \"SPTEncorePopUpContainer\", \"_TtC15Settings_ECMKit30ListRowInteractionListenerView\",\n    \"Offline_ContentOffliningUIImpl.ContentOffliningUIHelperImplementation\",\n    \"SPTPlayerTrackImplementation\", \"Lyrics_NPVCommunicatorImpl.ScrollProvider\",\n    \"MPNowPlayingInfoCenter\", \"MPVolumeView\"];\n  names.forEach(function (n) { var ok = false; try { ok = !!cls(n); } catch (e) {} log(\"compat\", n, ok ? \"ok\" : \"missing\"); });\n}\n\nmoduleRun(\"compat\", compat);\nmoduleRun(\"darkPopups\", installDarkPopups);\nmoduleRun(\"blockPremiumRow\", installBlockPremiumRow);\nmoduleRun(\"present\", installPresentFilter);\nmoduleRun(\"likedSongsRow\", installLikedSongsRow);\nmoduleRun(\"sweep\", function () { sweep(); after(1, sweep); after(3, sweep); after(8, sweep); });\nmoduleRun(\"nowPlaying\", function () { after(1, tick); });\n// 推广/Canvas 是动态加载的，定期 sweep（只在对应开关开时真正走树）\n(function sweepLoop() { after(4, function () { try { sweep(); } catch (e) {} sweepLoop(); }); })();\ntry { onPrefs(function () { sweep(); }); } catch (e) {}\nlog(\"SpotifyLite v1.0 ready\");\n"
+}
