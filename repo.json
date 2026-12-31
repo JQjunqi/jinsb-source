@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "7654394ab307a2f2bc88d888f883e6629a399789e91bdb9e4d3bc613db06e585"
+   "sha256": "6ec1b8e72ca3ba58c962d276603dcdb139587c285a38fb0120699a9aa70244d7"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "a3c3b635a7d935efc6166bdd0f9abe6d4aa01a4b41c3b7db300e08f824f5fbab"
+   "sha256": "0a1a53064433b5945267f9541a8580494d32b24abc05b2d59e7513bd2bd43187"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "3e23e08b2fc28c4cef56315e816c0ecdfdc4c0b829a634c0bc69a13d2077f42a"
+   "sha256": "d462a64e8ef7a0f021752f020bbb535f6a442a95ded57734e7a4792b9b7f9fb5"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,18 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "48d41fe4910ee0d3e9202a9cd4c02275adf16ff07a1d916075e864469e3e7801"
+   "sha256": "a550d8bd5cd704057d707211f36f6d84ef064d94409a1b429cdc9090ec3ab8ae"
   },
   {
    "id": "com.jq.wechattest",
-   "name": "微信测试",
-   "version": "1.0",
+   "name": "微信增强",
+   "version": "1.1",
    "author": "JQ",
-   "description": "测注入",
+   "description": "微信增强",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-1.0.json",
-   "sha256": "4b4ffb320366a1bed4f91be87ca3e0527d25b63b54ca456c1eaa54048f7b6bd2"
+   "file": "packages/com.jq.wechattest-1.1.json",
+   "sha256": "f936ca0541747cca86bf99b227e464a6b9fcb5802582fd92b1df1b9c967d34a8"
   },
   {
    "id": "com.jq.youtubelite",
@@ -66,7 +66,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.6.json",
-   "sha256": "aa10e73595ed07ade9f3aaeaaf654d8f752d9517e250e73223aa7f84e349d58e"
+   "sha256": "aebd564fc99c381635c81fe40d6e0e514246d72de5f4cf476304800797e9383f"
   }
  ],
  "icon": "icon.png"
