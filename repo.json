@@ -1,6 +1,6 @@
 {
  "name": "JQ源",
- "description": "JQ的jinsb插件源",
+ "description": "JQ的jinsb插件源。由于jinsb 2.0无法连接微信进程，需等作者更新版本，微信插件暂时无法适配。",
  "packages": [
   {
    "id": "com.jq.douyinlite",
