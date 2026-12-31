@@ -1,0 +1,36 @@
+{
+ "id": "com.jq.douyinlite",
+ "name": "抖音净化",
+ "version": "1.0",
+ "author": "JQ",
+ "description": "抖音去广告：开屏/信息流，隐藏直播商城入口和底部+号按钮",
+ "section": "Apps",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "default": true,
+   "key": "splash",
+   "kind": "switch",
+   "title": "去开屏广告"
+  },
+  {
+   "default": true,
+   "key": "feed",
+   "kind": "switch",
+   "title": "去信息流广告"
+  },
+  {
+   "default": true,
+   "key": "entrance",
+   "kind": "switch",
+   "title": "隐藏直播商城入口"
+  },
+  {
+   "default": true,
+   "key": "plusbtn",
+   "kind": "switch",
+   "title": "隐藏底部+号按钮"
+  }
+ ],
+ "script": "// 抖音净化 v1.0 · JQ\n// hook 点参考开源 DYYY (github.com/huami1314/DYYY)\nlog(\"DouyinLite v1.0 start\");\n// 去开屏广告：TTAdSplashModel alloc 返回 nil\ntry{\n  hook(\"+TTAdSplashModel\",\"alloc\",(self,orig)=>{\n    if(pref(\"splash\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"splash hook err\",String(e)); }\n// 去信息流广告：AWEAwemeModel isAds 的模型 init 返回 nil\ntry{\n  hook(\"AWEAwemeModel\",\"initWithDictionary:error:\",(self,orig,dict,err)=>{\n    const r=orig(self,dict,err);\n    if(r&&pref(\"feed\")){ try{ if(r.isAds()) return null; }catch(e){} }\n    return r;\n  });\n}catch(e){ log(\"feed hook err\",String(e)); }\n// 原生广告模型\ntry{\n  hook(\"AWEOriginalAdModel\",\"init\",(self,orig)=>{\n    if(pref(\"feed\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"admodel hook err\",String(e)); }\n// 隐藏直播/商城入口：顶部频道过滤\ntry{\n  hook(\"AWEFeedChannelManager\",\"reloadChannelWithChannelModels:currentChannelIDList:reloadType:selectedChannelID:\",(self,orig,models,ids,type,sel)=>{\n    if(!pref(\"entrance\")||!models) return orig(self,models,ids,type,sel);\n    try{\n      const hide=[\"homepage_mall\",\"homepage_tablive\"];\n      const kept=models.filter(m=>{ try{ return !hide.includes(String(m.channelID())); }catch(e){ return true; } });\n      const keptIds=ids?ids.filter(i=>!hide.includes(String(i))):ids;\n      return orig(self,kept,keptIds,type,sel);\n    }catch(e){ return orig(self,models,ids,type,sel); }\n  });\n}catch(e){ log(\"channel hook err\",String(e)); }\nlog(\"DouyinLite v1.0 ready\");\n// 隐藏底部+号发布按钮（DYYY 同法：button 工厂返回 nil + 现存按钮 sweep）\ntry{\n  hook(\"+AWENormalModeTabBarGeneralPlusButton\",\"button\",(self,orig)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self);\n  });\n  hook(\"+AWENormalModeTabBarGeneralPlusInnerButton\",\"buttonWithParams:\",(self,orig,p)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self,p);\n  });\n}catch(e){ log(\"plusbtn hook err\",String(e)); }\nfunction sweepPlus(){\n  if(!pref(\"plusbtn\")) return;\n  for(const cn of [\"AWENormalModeTabBarGeneralPlusButton\",\"AWENormalModeTabBarGeneralPlusInnerButton\"]){\n    const vs=views(cn); log(\"sweep\",cn,vs.length);\n    for(const v of vs){ try{ v.setHidden_(1); }catch(e){} }\n  }\n}\nsweepPlus(); after(2,sweepPlus);\n"
+}
