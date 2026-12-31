@@ -1,0 +1,48 @@
+{
+ "id": "com.jq.douyinlite",
+ "name": "抖音净化",
+ "version": "1.4",
+ "author": "JQ",
+ "description": "抖音去广告：开屏/信息流，顶部频道只留推荐，隐藏底部+号，底栏三键居中、全屏透明",
+ "section": "Apps",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "default": true,
+   "key": "splash",
+   "kind": "switch",
+   "title": "去开屏广告"
+  },
+  {
+   "default": true,
+   "key": "feed",
+   "kind": "switch",
+   "title": "去信息流广告"
+  },
+  {
+   "default": true,
+   "key": "entrance",
+   "kind": "switch",
+   "title": "顶部频道只留推荐"
+  },
+  {
+   "default": true,
+   "key": "plusbtn",
+   "kind": "switch",
+   "title": "隐藏底部+号按钮"
+  },
+  {
+   "default": true,
+   "key": "center",
+   "kind": "switch",
+   "title": "底栏居中（只留首页消息我）"
+  },
+  {
+   "default": true,
+   "key": "fullscreen",
+   "kind": "switch",
+   "title": "底部全屏透明"
+  }
+ ],
+ "script": "// 抖音净化 v1.4 · JQ\n// hook 点参考开源 DYYY (github.com/huami1314/DYYY)\nlog(\"DouyinLite v1.4 start\");\n// 去开屏广告：TTAdSplashModel alloc 返回 nil\ntry{\n  hook(\"+TTAdSplashModel\",\"alloc\",(self,orig)=>{\n    if(pref(\"splash\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"splash hook err\",String(e)); }\n// 去信息流广告：AWEAwemeModel isAds 的模型 init 返回 nil\ntry{\n  hook(\"AWEAwemeModel\",\"initWithDictionary:error:\",(self,orig,dict,err)=>{\n    const r=orig(self,dict,err);\n    if(r&&pref(\"feed\")){ try{ if(r.isAds()) return null; }catch(e){} }\n    return r;\n  });\n}catch(e){ log(\"feed hook err\",String(e)); }\n// 原生广告模型\ntry{\n  hook(\"AWEOriginalAdModel\",\"init\",(self,orig)=>{\n    if(pref(\"feed\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"admodel hook err\",String(e)); }\n// 顶部频道只留推荐（DYYY 同 hook 点：AWEFeedChannelManager reload...，模型 AWEHPTopTabItemModel.channelID）\n// DYYY 是启动注入、频道还没建；jinsb 是运行中注入，频道已建好，所以还要：\n// 1) 捕获 manager+原始参数，注入后主动重调 reload 触发过滤；\n// 2) 对现存顶栏文字视图 sweep，非推荐直接隐藏（立即生效，reload 后重建干净）。\nlet chanMgr=null, chanRaw=null, chanBusy=false;\nfunction chanKeep(m){\n  try{\n    const id=String(m.channelID()||\"\");\n    if(id===\"homepage_hot\") return true;\n    let t=\"\"; try{ t=String(m.channelTitle()||\"\"); }catch(e){}\n    if(!t){ try{ t=String(m.title()||\"\"); }catch(e){} }\n    return t.indexOf(\"推荐\")>=0;\n  }catch(e){ return false; }\n}\ntry{\n  hook(\"AWEFeedChannelManager\",\"reloadChannelWithChannelModels:currentChannelIDList:reloadType:selectedChannelID:\",(self,orig,models,ids,type,sel)=>{\n    try{\n      const list=models?Array.from(models):[];\n      const desc=list.map(m=>{ let id=\"?\",t=\"?\"; try{id=String(m.channelID());}catch(e){} try{t=String(m.channelTitle()||m.title()||\"\");}catch(e){} return id+\"(\"+t+\")\"; });\n      log(\"channel reload ids:\",desc.join(\",\"),\"| idList:\",ids?Array.from(ids).join(\",\"):\"null\",\"| sel:\",String(sel),\"| type:\",String(type));\n      if(!chanBusy){ chanMgr=self; chanRaw=[models,ids,type,sel]; }\n      if(!pref(\"entrance\")||!models) return orig(self,models,ids,type,sel);\n      const kept=list.filter(chanKeep);\n      if(kept.length===0){ log(\"channel whitelist empty, keep all\"); return orig(self,models,ids,type,sel); }\n      const keptIds=kept.map(m=>{ try{return String(m.channelID());}catch(e){return \"\";} }).filter(x=>x);\n      const newSel=keptIds.includes(String(sel))?sel:(keptIds[0]||sel);\n      log(\"channel kept:\",keptIds.join(\",\"),\"sel->\",String(newSel));\n      return orig(self,kept,keptIds,type,newSel);\n    }catch(e){ log(\"channel filter err\",String(e)); return orig(self,models,ids,type,sel); }\n  });\n}catch(e){ log(\"channel hook err\",String(e)); }\nfunction triggerChannelReload(){\n  if(!pref(\"entrance\")) return;\n  if(chanMgr&&chanRaw){\n    if(chanBusy) return; chanBusy=true;\n    try{ log(\"channel retrigger reload\"); chanMgr.reloadChannelWithChannelModels_currentChannelIDList_reloadType_selectedChannelID_(chanRaw[0],chanRaw[1],chanRaw[2],chanRaw[3]); }\n    catch(e){ log(\"channel retrigger err\",String(e)); }\n    chanBusy=false; return;\n  }\n  // 没捕获到 manager：试探单例入口（先 respondsToSelector 再调）\n  try{\n    const C=cls(\"AWEFeedChannelManager\"); if(!C){ log(\"channel manager class nil\"); return; }\n    for(const sel of [\"sharedManager\",\"sharedInstance\",\"manager\",\"defaultManager\",\"shared\"]){\n      try{\n        if(C.respondsToSelector_(sel)){ const m=C.call(sel); log(\"channel manager via\",sel,m?String(m.class()):\"nil\"); if(m){ chanMgr=m; } break; }\n      }catch(e){ log(\"channel probe\",sel,String(e)); }\n    }\n    if(chanMgr&&!chanRaw) log(\"channel manager got but no raw args, wait next reload / view sweep only\");\n    if(!chanMgr) log(\"channel manager not captured yet, view sweep only\");\n  }catch(e){ log(\"channel probe err\",String(e)); }\n}\nfunction sweepTopTabs(){\n  if(!pref(\"entrance\")) return;\n  try{\n    const vs=views(\"AWEHPTopTabItemTextContentView\");\n    const items=vs.map(v=>{\n      let label=\"\"; try{ const sup=v.superview(); if(sup) label=String(sup.accessibilityLabel()||\"\"); }catch(e){}\n      if(!label){ try{ label=String(v.contentText()||\"\"); }catch(e){} }\n      if(!label){ try{ label=String(v.accessibilityLabel()||\"\"); }catch(e){} }\n      let supCls=\"?\"; try{ supCls=String(v.superview().class()); }catch(e){}\n      return {v,label,supCls};\n    });\n    log(\"toptab sweep count\",items.length,items.map(i=>i.label+\"[\"+i.supCls+\"]\").join(\",\"));\n    if(!items.some(i=>i.label.indexOf(\"推荐\")>=0)){ log(\"toptab no 推荐 label found, hide none\"); return; }\n    for(const i of items){\n      const keep=i.label.indexOf(\"推荐\")>=0;\n      try{ const sup=i.v.superview(); if(sup){ sup.setHidden_(keep?0:1); sup.setAlpha_(keep?1:0); sup.setUserInteractionEnabled_(keep?1:0); } }catch(e){}\n      try{ i.v.setHidden_(keep?0:1); }catch(e){}\n    }\n  }catch(e){ log(\"toptab sweep err\",String(e)); }\n}\ntry{\n  hook(\"AWEHPTopTabItemTextContentView\",\"layoutSubviews\",(self,orig)=>{\n    orig(self);\n    if(!pref(\"entrance\")) return;\n    try{\n      let label=\"\"; const sup=self.superview(); if(sup) label=String(sup.accessibilityLabel()||\"\");\n      if(!label){ try{ label=String(self.contentText()||\"\"); }catch(e){} }\n      if(label&&label.indexOf(\"推荐\")<0){ if(sup){ sup.setHidden_(1); sup.setAlpha_(0); } self.setHidden_(1); }\n    }catch(e){}\n  });\n}catch(e){ log(\"toptab hook err\",String(e)); }\nfunction applyChannels(){ triggerChannelReload(); sweepTopTabs(); }\napplyChannels(); after(1,applyChannels); after(3,applyChannels); after(6,sweepTopTabs);\ntry{ onPrefs(()=>{ applyChannels(); after(1,sweepTopTabs); }); }catch(e){}\nlog(\"DouyinLite v1.4 ready\");\n// 隐藏底部+号发布按钮（DYYY 同法：button 工厂返回 nil + 现存按钮 sweep）\ntry{\n  hook(\"+AWENormalModeTabBarGeneralPlusButton\",\"button\",(self,orig)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self);\n  });\n  hook(\"+AWENormalModeTabBarGeneralPlusInnerButton\",\"buttonWithParams:\",(self,orig,p)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self,p);\n  });\n}catch(e){ log(\"plusbtn hook err\",String(e)); }\nfunction sweepPlus(){\n  if(!pref(\"plusbtn\")) return;\n  for(const cn of [\"AWENormalModeTabBarGeneralPlusButton\",\"AWENormalModeTabBarGeneralPlusInnerButton\"]){\n    const vs=views(cn); log(\"sweep\",cn,vs.length);\n    for(const v of vs){ try{ v.setHidden_(1); }catch(e){} }\n  }\n}\nsweepPlus(); after(2,sweepPlus);\n// 底栏居中+全屏透明（DYYY AWENormalModeTabBar layoutSubviews 同法）\nlet tabBarBusy=false;\nfunction layoutTabBar(bar){\n  if(tabBarBusy) return;\n  tabBarBusy=true;\n  try{\n    const subs=bar.subviews();\n    const bf=bar.frame();\n    if(pref(\"center\")){\n      const visible=[];\n      for(const v of subs){\n        const cn=String(v.class());\n        if(cn.indexOf(\"AWENormalModeTabBarGeneralButton\")>=0){\n          let label=\"\"; try{ label=String(v.accessibilityLabel()||\"\"); }catch(e){}\n          const hide=label.indexOf(\"商城\")>=0||label.indexOf(\"朋友\")>=0;\n          try{ v.setHidden_(hide?1:0); v.setUserInteractionEnabled_(hide?0:1); }catch(e){}\n          if(!hide) visible.push(v);\n        }else if(cn.indexOf(\"PlusButton\")>=0||cn===\"UITabBarButton\"){\n          try{ v.setHidden_(1); v.setUserInteractionEnabled_(0); }catch(e){}\n        }\n      }\n      visible.sort((a,b)=>a.frame()[0]-b.frame()[0]);\n      if(visible.length>0){\n        const w=bf[2]/visible.length;\n        visible.forEach((v,i)=>{ const f=v.frame(); try{ v.setFrame_([i*w,f[1],w,f[3]]); }catch(e){} });\n      }\n    }\n    if(pref(\"fullscreen\")){\n      try{ const skin=bar.skinContainerView(); if(skin) skin.setHidden_(1); }catch(e){}\n      for(const v of subs){\n        const cn=String(v.class());\n        if(cn.indexOf(\"GeneralButton\")>=0||cn.indexOf(\"PlusButton\")>=0) continue;\n        const f=v.frame();\n        if(cn===\"_UIBarBackground\"||(cn===\"UIView\"&&Math.abs(f[3]-bf[3])<1)||(f[3]>0&&f[3]<1&&f[2]>300)){\n          try{ v.setHidden_(1); }catch(e){}\n        }\n      }\n    }\n  }catch(e){ log(\"tabbar err\",String(e)); }\n  tabBarBusy=false;\n}\ntry{\n  hook(\"AWENormalModeTabBar\",\"layoutSubviews\",(self,orig)=>{\n    orig(self);\n    if(pref(\"center\")||pref(\"fullscreen\")) layoutTabBar(self);\n  });\n}catch(e){ log(\"tabbar hook err\",String(e)); }\nfunction sweepTabBar(){\n  for(const bar of views(\"AWENormalModeTabBar\")){\n    try{ bar.setNeedsLayout(); bar.layoutIfNeeded(); layoutTabBar(bar); }catch(e){}\n  }\n}\nsweepTabBar(); after(2,sweepTabBar);\nlog(\"DouyinLite v1.4 ready\");\n"
+}
