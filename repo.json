@@ -15,13 +15,13 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "1.3",
+   "version": "1.4",
    "author": "JQ",
-   "description": "抖音去广告：开屏/信息流，隐藏顶部频道和底部+号，底栏三键居中、全屏透明",
+   "description": "抖音去广告：开屏/信息流，顶部频道只留推荐，隐藏底部+号，底栏三键居中、全屏透明",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-1.3.json",
-   "sha256": "063f4a6e2d26df8ad006919a970e4eeec3cee09680a23566cd6ab8950869c39a"
+   "file": "packages/com.jq.douyinlite-1.4.json",
+   "sha256": "5f207156450a177da035a2d7534d01a0000eee77d66bca1dfb8030d2e424a018"
   },
   {
    "id": "com.jq.fanqielite",
