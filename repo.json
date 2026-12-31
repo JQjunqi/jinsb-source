@@ -44,18 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "cdaa60ca8c880433d039748e886edc82707fd725b7d898a2baad1e6844d9d0a8"
+   "sha256": "644868af1483c448a75987f2dae3783fb647b6602b3ca9f4433e781095b21e5a"
   },
   {
    "id": "com.jq.wechattest",
    "name": "微信增强",
-   "version": "2.9",
+   "version": "3.0",
    "author": "JQ",
    "description": "微信增强",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-2.9.json",
-   "sha256": "f31971da52cd690984545b4f36de69819f8b91d48806e4a3051a3b8eba7f2ea1"
+   "file": "packages/com.jq.wechattest-3.0.json",
+   "sha256": "4067d1fd1aa6ae2a1cc44e637d8419ffcca8595b104a35fd4974502e1867abfe"
   },
   {
    "id": "com.jq.youtubelite",
@@ -66,7 +66,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.7.json",
-   "sha256": "0c884d564b8e0785829c82751c5b5e47c39d783e66123c4b92ffdbe0d5cf5e95"
+   "sha256": "6a8cfec47bb2b1db5aa1c952ea773e2805cf8cf0063b3509c2a9614c7eb17f6a"
   }
  ],
  "icon": "icon.png"
