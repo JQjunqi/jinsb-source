@@ -1,0 +1,32 @@
+{
+ "id": "com.jq.dockreflect",
+ "name": "Dock透明倒影",
+ "version": "2.0",
+ "author": "JQ",
+ "description": "Dock背景透明，图标下方带倒影，老款iOS的味道。",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "transparent",
+   "title": "Dock背景透明",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "reflection",
+   "title": "图标倒影",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "opacity",
+   "title": "倒影浓度",
+   "kind": "slider",
+   "min": 5,
+   "max": 60,
+   "step": 5,
+   "default": 30
+  }
+ ],
+ "script": "// Dock透明倒影 by JQ v2.0\nlet on = true;\nlet mirrors = [];\nfunction clearMirrors(){ for(const m of mirrors){ try{m.removeFromSuperview();}catch(e){} } mirrors=[]; }\nfunction findList(view){\n  for(const part of view.subviews()){\n    if(String(part.class()).indexOf(\"IconList\")>=0) return part;\n    const r=findList(part); if(r) return r;\n  }\n  return null;\n}\nfunction apply(){\n  clearMirrors();\n  for(const dock of views(\"SBDockView\")){\n    const hide = on && !!pref(\"transparent\");\n    const list = findList(dock);\n    if(hide && list){\n      // 把图标列表从背景容器里挪到Dock本体上，再藏容器\n      const container = list.superview();\n      if(container && String(container.class())!==\"SBDockView\"){\n        const f = list.frame();\n        const cf = container.frame();\n        list.removeFromSuperview();\n        dock.addSubview_(list);\n        const df=dock.frame(); list.setFrame_([(df[2]-f[2])/2, f[1]+cf[1], f[2], f[3]]); log(\"dockframe\",df,\"listframe\",f,\"container\",cf);\n        list.setClipsToBounds_(false);\n        dock.setClipsToBounds_(false);\n        whenGone(container,\"setHidden:\",0);\n        container.setHidden_(true);\n        log(\"reparented, container hidden\");\n      }\n    }\n    if(!on || !pref(\"reflection\") || !list) continue;\n    for(const icon of list.subviews()){\n      if(String(icon.class()).indexOf(\"IconView\")<0) continue;\n      try{\n        const snap = icon.snapshotViewAfterScreenUpdates_(false);\n        if(!snap) continue;\n        const f = icon.frame();\n        const lf = list.frame();\n        snap.setFrame_([lf[0]+f[0], lf[1]+f[1]+f[3]*0.78, f[2], f[3]]);\n        log(\"mirror at\", lf, f);\n        snap.setAlpha_(Number(pref(\"opacity\"))/100);\n        snap.setUserInteractionEnabled_(false);\n        snap.setTransform_([1,0,0,-1,0,0]);\n        dock.addSubview_(snap);\n        mirrors.push(snap);\n      }catch(e){ log(\"mirror failed\",String(e)); }\n    }\n  }\n}\napply();\nafter(2,apply);\nonPrefs(apply);\nonSwitch(state=>{ on=state; apply(); });\n"
+}
