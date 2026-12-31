@@ -5,57 +5,57 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "2.3",
+   "version": "2.4",
    "author": "JQ",
-   "description": "抖音去广告，界面清净点",
+   "description": "抖音去广告",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-2.3.json",
-   "sha256": "acb7a073e3e9ec6cbfa2c4b0e3f7952d0b57406ef9720365ffcd224df9d6de13"
+   "file": "packages/com.jq.douyinlite-2.4.json",
+   "sha256": "ed53c57495205cc349527e5bf151efbd4d2caab9d7a19fe21fc1d7947ce85974"
   },
   {
    "id": "com.jq.fanqielite",
    "name": "番茄净化",
-   "version": "1.4",
+   "version": "1.5",
    "author": "JQ",
-   "description": "番茄小说去广告：开屏/阅读页/弹窗/视频贴片，隐藏赚钱入口/得金币/发帖按钮，屏蔽短剧红包，短剧高清保持",
+   "description": "番茄去广告",
    "section": "Apps",
    "app": "com.dragon.read",
-   "file": "packages/com.jq.fanqielite-1.4.json",
-   "sha256": "36fabe36ac9aa64b32afdd1d47bbfa74e6f5632c488e7cdbb1777da57b4ea574"
+   "file": "packages/com.jq.fanqielite-1.5.json",
+   "sha256": "a57ccb9515d4e4e068c691dfd62f0b42029dc687a28cdebd6698f754014759a2"
   },
   {
    "id": "com.jq.qimaolite",
    "name": "七猫净化",
-   "version": "1.1",
+   "version": "1.2",
    "author": "JQ",
-   "description": "七猫小说去广告：开屏/阅读页（含段落内嵌广告卡）/弹窗插屏/视频/信息流横幅，隐藏章末卡片。放行load只拦show并补发回调，EnterPainting过渡广告页需手动关。署名 JQ",
+   "description": "七猫去广告",
    "section": "Apps",
    "app": "com.yueyou.cyreader",
-   "file": "packages/com.jq.qimaolite-1.1.json",
-   "sha256": "41de252637eca153232110b9dddddee5df866af591b455341cfe6545e5527586"
+   "file": "packages/com.jq.qimaolite-1.2.json",
+   "sha256": "8c59a43a4ba8b91e903b9c1ef4d062b3038f78f9c30a8cf787827d73077844ea"
   },
   {
    "id": "com.jq.spotifylite",
    "name": "Spotify净化",
-   "version": "1.0",
+   "version": "1.1",
    "author": "JQ",
-   "description": "Spotify净化：隐藏Premium推广/Canvas/Storyline、深色弹窗、音频广告静音尝试、复制当前歌曲。注意：Premium是服务端校验，本地插件变不出真会员，音质/离线下载做不了。署名 JQ",
+   "description": "藏推广，广告静音",
    "section": "Apps",
    "app": "com.spotify.client",
-   "file": "packages/com.jq.spotifylite-1.0.json",
-   "sha256": "ee02588c77bf800945ec1bd3eb4f28360dd8b3e05f06d619df134f0d1cdb2d89"
+   "file": "packages/com.jq.spotifylite-1.1.json",
+   "sha256": "5a3bc8a297b986837a9dbe062c5bdaa942aa6c32f849d6bb3185256de3c46b7b"
   },
   {
    "id": "com.jq.wechattest",
    "name": "微信测试",
-   "version": "1.0",
+   "version": "1.1",
    "author": "JQ",
-   "description": "测一下能不能注入",
+   "description": "测注入",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-1.0.json",
-   "sha256": "9e008d5829da3dfcead63ce2cddd0261566a2870dd9381a551c8a17306e7f0f8"
+   "file": "packages/com.jq.wechattest-1.1.json",
+   "sha256": "d8eeded5ca2660b8eab233f6f41e68382d8d0b5855aba5702d1ce6b3dd4fba8a"
   }
  ],
  "icon": "icon.png"
