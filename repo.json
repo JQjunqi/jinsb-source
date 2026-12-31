@@ -5,12 +5,12 @@
   {
    "id": "com.jq.dockreflect",
    "name": "Dock透明倒影",
-   "version": "3.4",
+   "version": "3.5",
    "author": "JQ",
    "description": "Dock背景透明，图标下方带倒影，老款iOS的味道。",
    "section": "Dock",
-   "file": "packages/com.jq.dockreflect-3.4.json",
-   "sha256": "c4d8b78a068050d953e0803c81719761d007541dcbe8223fc3dc74e0f1d36f8e"
+   "file": "packages/com.jq.dockreflect-3.5.json",
+   "sha256": "417f1a7d2628a2e61597323b452e70d22185b7833471c3cab3d688918d87a0f3"
   }
  ],
  "icon": "icon.png"
