@@ -1,0 +1,17 @@
+{
+ "name": "JQ源",
+ "description": "JQ的jinsb插件源",
+ "packages": [
+  {
+   "id": "com.jq.dockreflect",
+   "name": "Dock透明倒影",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "Dock背景透明，图标下方带倒影，老款iOS的味道。",
+   "section": "Dock",
+   "file": "packages/com.jq.dockreflect-1.0.json",
+   "sha256": "1236c1461ca55876089d9fcbf558089207696c254d47e9d5f6c9d334a88f86ba"
+  }
+ ],
+ "icon": "icon.png"
+}
