@@ -1,0 +1,990 @@
+{
+ "id": "com.jq.douyinlite",
+ "name": "抖音净化",
+ "version": "1.6",
+ "author": "JQ",
+ "description": "抖音净化 v1.6：13分类，播放/下载直链/过滤/界面/手势/评论/私信/直播/主页。下载为复制直链。署名 JQ",
+ "section": "Apps",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "key": "note_80374",
+   "title": "【1基础净化】抖音净化 v1.6 · JQ",
+   "kind": "note"
+  },
+  {
+   "key": "splash",
+   "title": "【1基础净化】去开屏广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "feed",
+   "title": "【1基础净化】去推荐流广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "entrance",
+   "title": "【1基础净化】隐藏直播/商城等顶部频道",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "plusbtn",
+   "title": "【1基础净化】隐藏底部＋号",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "center",
+   "title": "【1基础净化】底栏居中",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "fullscreen",
+   "title": "【1基础净化】底部全屏透明",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "speed",
+   "title": "【2视频播放】默认倍速",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "speedval",
+   "title": "【2视频播放】倍速档位0.5/1.25/1.5/2/3",
+   "kind": "slider",
+   "default": 1.5,
+   "min": 0.5,
+   "max": 3,
+   "step": 0.25
+  },
+  {
+   "key": "longspeed",
+   "title": "【2视频播放】长按倍速",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "longspeedval",
+   "title": "【2视频播放】长按倍速值",
+   "kind": "slider",
+   "default": 2,
+   "min": 0.5,
+   "max": 3,
+   "step": 0.25
+  },
+  {
+   "key": "doublepause",
+   "title": "【2视频播放】双击暂停/播放(尝试)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "autoplaynext",
+   "title": "【2视频播放】自动播放下一条",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "noautoplay",
+   "title": "【2视频播放】禁止自动播放",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imgauto",
+   "title": "【2视频播放】图文自动播放",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "progressenhance",
+   "title": "【2视频播放】进度条增强/作品信息",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "progressprecise",
+   "title": "【2视频播放】精确拖动进度",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "progressmemory",
+   "title": "【2视频播放】记忆播放位置(保存)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "bgplay",
+   "title": "【2视频播放】后台播放(听视频)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "lockplay",
+   "title": "【2视频播放】锁屏播放(听视频)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "audioonly",
+   "title": "【2视频播放】音频单独播放(听视频)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "highestquality",
+   "title": "【2视频播放】默认最高画质",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "qualityurls",
+   "title": "【2视频播放】清晰度选择(复制各档直链)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "fps",
+   "title": "【2视频播放】帧率显示",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "videorotate",
+   "title": "【2视频播放】视频旋转",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "rotateangle",
+   "title": "【2视频播放】旋转角度",
+   "kind": "slider",
+   "default": 90,
+   "min": 0,
+   "max": 270,
+   "step": 90
+  },
+  {
+   "key": "landscapeentry",
+   "title": "【2视频播放】横屏入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "skipending",
+   "title": "【2视频播放】跳过片尾(检测提示)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "skipendingseconds",
+   "title": "【2视频播放】片尾秒数",
+   "kind": "slider",
+   "default": 3,
+   "min": 1,
+   "max": 10,
+   "step": 1
+  },
+  {
+   "key": "repeatfilter",
+   "title": "【2视频播放】跳过重复作品",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "note_68266",
+   "title": "【3下载保存】JS桥不能直接存相册，以下为复制直链",
+   "kind": "note"
+  },
+  {
+   "key": "parse",
+   "title": "【3下载保存】视频解析(复制直链)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "nowatermark",
+   "title": "【3下载保存】无水印直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hdvideo",
+   "title": "【3下载保存】高清直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "batchdownload",
+   "title": "【3下载保存】批量复制(视频/封面/原声/图集)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "albumcopy",
+   "title": "【3下载保存】图集批量直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "covercopy",
+   "title": "【3下载保存】封面直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "audiocopy",
+   "title": "【3下载保存】原声直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "extractaudio",
+   "title": "【3下载保存】提取音频直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profileworksbatch",
+   "title": "【3下载保存】主页作品批量复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livereplaycopy",
+   "title": "【3下载保存】直播回放直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "copyhistory",
+   "title": "【3下载保存】下载/复制历史导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "searchad",
+   "title": "【4广告过滤】搜索广告过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "liveadfilter",
+   "title": "【4广告过滤】直播间广告/商品过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "productpromo",
+   "title": "【4广告过滤】商品推广过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "filterlive",
+   "title": "【4广告过滤】直播推荐过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dislikefilter",
+   "title": "【4广告过滤】不感兴趣关键词过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dislikewords",
+   "title": "【4广告过滤】不感兴趣词(逗号分隔)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "keywordfilter",
+   "title": "【4广告过滤】关键词过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "filterkeywords",
+   "title": "【4广告过滤】过滤关键词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "userfilter",
+   "title": "【4广告过滤】用户过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "filterusers",
+   "title": "【4广告过滤】过滤用户(昵称/抖音号)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "topicfilter",
+   "title": "【4广告过滤】话题过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "filtertopics",
+   "title": "【4广告过滤】过滤话题",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "typefilter",
+   "title": "【4广告过滤】类型过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "filtertypes",
+   "title": "【4广告过滤】类型(直播/图集/图文/数字)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "watchedfilter",
+   "title": "【4广告过滤】已看过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "marketingfilter",
+   "title": "【4广告过滤】营销号过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "marketingwords",
+   "title": "【4广告过滤】营销词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "lowqualityfilter",
+   "title": "【4广告过滤】低质量低赞过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "lowlikesthreshold",
+   "title": "【4广告过滤】低赞阈值",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 10000,
+   "step": 100
+  },
+  {
+   "key": "hidedouyinid",
+   "title": "【5界面显示】隐藏抖音号",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideavatar",
+   "title": "【5界面显示】隐藏头像",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidenickname",
+   "title": "【5界面显示】隐藏昵称",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidecommententry",
+   "title": "【5界面显示】隐藏评论入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidecommentbtn",
+   "title": "【5界面显示】隐藏评论按钮",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hidecommentcollect",
+   "title": "【5界面显示】隐藏评论收藏入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidelike",
+   "title": "【5界面显示】隐藏点赞按钮",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideshare",
+   "title": "【5界面显示】隐藏分享按钮",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideshopentrance",
+   "title": "【5界面显示】隐藏商城入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideliveentrance",
+   "title": "【5界面显示】隐藏直播入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidesearchentrance",
+   "title": "【5界面显示】隐藏搜索入口",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidebottomnav",
+   "title": "【5界面显示】隐藏底部导航",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "buttonpos",
+   "title": "【5界面显示】自定义按钮位置",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "buttonposx",
+   "title": "【5界面显示】按钮横向偏移",
+   "kind": "slider",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "key": "buttonposy",
+   "title": "【5界面显示】按钮纵向偏移",
+   "kind": "slider",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "key": "immersive",
+   "title": "【5界面显示】全屏沉浸(隐藏状态栏)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "clearscreen",
+   "title": "【5界面显示】一键清屏",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "doubledownload",
+   "title": "【6手势快捷】双击复制下载直链",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "doublecomment",
+   "title": "【6手势快捷】双击打开评论区",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "longpresscopy",
+   "title": "【6手势快捷】长按复制链接/文案/抖音号",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profileopen",
+   "title": "【6手势快捷】长按打开个人主页(尝试)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "note_11397",
+   "title": "【6手势快捷】双指长按设置/三击截图/滑动调进度音量亮度/悬浮按钮需手势回调，JS桥做不了",
+   "kind": "note"
+  },
+  {
+   "key": "commentcopy",
+   "title": "【7评论区】评论复制(长按复制)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentbatchcopy",
+   "title": "【7评论区】评论批量复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentsearch",
+   "title": "【7评论区】评论关键词搜索",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentkeyword",
+   "title": "【7评论区】评论搜索词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "commentkeywordfilter",
+   "title": "【7评论区】评论关键词过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentfilterwords",
+   "title": "【7评论区】评论过滤词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "commentimagecopy",
+   "title": "【7评论区】评论图片直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentaudiocopy",
+   "title": "【7评论区】评论语音直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commenttime",
+   "title": "【7评论区】评论具体时间",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentauthorcopy",
+   "title": "【7评论区】评论作者信息复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentfont",
+   "title": "【7评论区】评论字体自定义",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentfontsize",
+   "title": "【7评论区】评论字号",
+   "kind": "slider",
+   "default": 15,
+   "min": 10,
+   "max": 24,
+   "step": 1
+  },
+  {
+   "key": "commentcolor",
+   "title": "【7评论区】评论改色",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentcolorhex",
+   "title": "【7评论区】评论颜色#RRGGBB",
+   "kind": "text",
+   "default": "FF0000"
+  },
+  {
+   "key": "commentexport",
+   "title": "【7评论区】评论内容导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentfavorite",
+   "title": "【7评论区】评论收藏(长按复制时收藏)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "commentfavoriteexport",
+   "title": "【7评论区】评论收藏夹导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imbatchcopy",
+   "title": "【8私信】私信批量复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imexport",
+   "title": "【8私信】私信记录导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imsearch",
+   "title": "【8私信】私信搜索",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imkeyword",
+   "title": "【8私信】私信搜索词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "imkeywordfilter",
+   "title": "【8私信】私信关键词过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imfilterwords",
+   "title": "【8私信】私信过滤词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "quickreplycopy",
+   "title": "【8私信】快捷回复复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "quickreplytext",
+   "title": "【8私信】快捷回复内容",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "immute",
+   "title": "【8私信】免打扰(隐藏推送/红点)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imbgfont",
+   "title": "【8私信】私信背景字体自定义",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imbgcolor",
+   "title": "【8私信】私信背景色#RRGGBB",
+   "kind": "text",
+   "default": "#111111"
+  },
+  {
+   "key": "imfont",
+   "title": "【8私信】私信字体",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "imfontsize",
+   "title": "【8私信】私信字号",
+   "kind": "slider",
+   "default": 15,
+   "min": 10,
+   "max": 24,
+   "step": 1
+  },
+  {
+   "key": "imfontcolor",
+   "title": "【8私信】私信字体颜色",
+   "kind": "text",
+   "default": "#FFFFFF"
+  },
+  {
+   "key": "imstickercopy",
+   "title": "【8私信】表情包直链复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "tts",
+   "title": "【8私信】文字转语音",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ttstext",
+   "title": "【8私信】朗读内容",
+   "kind": "text",
+   "default": "你好"
+  },
+  {
+   "key": "liveautoplay",
+   "title": "【9直播】直播自动进入/播放",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "liveautoexit",
+   "title": "【9直播】禁止自动进入直播",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livequality",
+   "title": "【9直播】直播画质选择",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livequalityname",
+   "title": "【9直播】画质(蓝光/超清/高清/标清)",
+   "kind": "text",
+   "default": "超清"
+  },
+  {
+   "key": "liverealcount",
+   "title": "【9直播】真实人数显示",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livedanmakufilter",
+   "title": "【9直播】弹幕过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livedanmakuwords",
+   "title": "【9直播】弹幕过滤词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "livedanmakuhide",
+   "title": "【9直播】弹幕屏蔽",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livedanmakucopy",
+   "title": "【9直播】最新弹幕复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livedanmakufont",
+   "title": "【9直播】弹幕字体",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livedanmakufontsize",
+   "title": "【9直播】弹幕字号",
+   "kind": "slider",
+   "default": 14,
+   "min": 10,
+   "max": 24,
+   "step": 1
+  },
+  {
+   "key": "livedanmakucolor",
+   "title": "【9直播】弹幕颜色",
+   "kind": "text",
+   "default": "#FFFFFF"
+  },
+  {
+   "key": "livegiftanimoff",
+   "title": "【9直播】关闭礼物/进场动画",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livebgmusic",
+   "title": "【9直播】背景音乐(尝试)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livecommentfilter",
+   "title": "【9直播】直播评论过滤",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "liveclearscreen",
+   "title": "【9直播】直播清屏/全屏",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "livemute",
+   "title": "【9直播】自动静音(尝试)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profileinfo",
+   "title": "【10主页】发布时间/IP/点赞/粉丝显示",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "followsearch",
+   "title": "【10主页】关注/作者搜索复制",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "followkeyword",
+   "title": "【10主页】搜索昵称或抖音号",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "profileworkssort",
+   "title": "【10主页】作品排序导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profileworkssortkey",
+   "title": "【10主页】排序(likes/time)",
+   "kind": "text",
+   "default": "likes"
+  },
+  {
+   "key": "profileworksfilter",
+   "title": "【10主页】作品筛选导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profileworkskeyword",
+   "title": "【10主页】筛选关键词",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "copyprofilelink",
+   "title": "【10主页】复制主页链接",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "profilestats",
+   "title": "【10主页】作品统计导出",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "copylink",
+   "title": "【11复制导出】一键复制链接",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "copytext",
+   "title": "【11复制导出】一键复制文案",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "copyid",
+   "title": "【11复制导出】一键复制抖音号",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "uifont",
+   "title": "【12外观主题】字体大小/颜色",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "uifontsize",
+   "title": "【12外观主题】字号",
+   "kind": "slider",
+   "default": 15,
+   "min": 10,
+   "max": 24,
+   "step": 1
+  },
+  {
+   "key": "uifontcolor",
+   "title": "【12外观主题】字体颜色#RRGGBB",
+   "kind": "text",
+   "default": "#FFFFFF"
+  },
+  {
+   "key": "uibgcolor",
+   "title": "【12外观主题】背景颜色",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "uibgcolorhex",
+   "title": "【12外观主题】背景色#RRGGBB",
+   "kind": "text",
+   "default": "#000000"
+  },
+  {
+   "key": "uialpha",
+   "title": "【12外观主题】界面透明度",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "uialphaval",
+   "title": "【12外观主题】透明度",
+   "kind": "slider",
+   "default": 0.7,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.1
+  },
+  {
+   "key": "darkmode",
+   "title": "【12外观主题】深色模式",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "configbackup",
+   "title": "【13系统兼容】配置备份(复制JSON)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "note_61646",
+   "title": "【13系统兼容】注入时自动兼容性检测并打日志",
+   "kind": "note"
+  },
+  {
+   "key": "note_7144",
+   "title": "【13系统兼容】模块异常自动停用该模块",
+   "kind": "note"
+  },
+  {
+   "key": "note_14475",
+   "title": "【13系统兼容】配置恢复需写prefs接口，JS桥做不了",
+   "kind": "note"
+  }
+ ],
+ "script": "// 抖音净化 v1.6 · JQ\n// hook 点参考开源 DYYY (github.com/huami1314/DYYY)\nlog(\"DouyinLite v1.6 start\");\n// 去开屏广告：TTAdSplashModel alloc 返回 nil\ntry{\n  hook(\"+TTAdSplashModel\",\"alloc\",(self,orig)=>{\n    if(pref(\"splash\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"splash hook err\",String(e)); }\n// 去信息流广告：AWEAwemeModel isAds 的模型 init 返回 nil\ntry{\n  hook(\"AWEAwemeModel\",\"initWithDictionary:error:\",(self,orig,dict,err)=>{\n    const r=orig(self,dict,err);\n    if(r&&typeof shouldFilterAweme===\"function\"&&shouldFilterAweme(r)) return null;\n    return r;\n  });\n}catch(e){ log(\"feed hook err\",String(e)); }\n// 原生广告模型\ntry{\n  hook(\"AWEOriginalAdModel\",\"init\",(self,orig)=>{\n    if(pref(\"feed\")) return null;\n    return orig(self);\n  });\n}catch(e){ log(\"admodel hook err\",String(e)); }\n// 顶部频道只留推荐（DYYY 同 hook 点：AWEFeedChannelManager reload...，模型 AWEHPTopTabItemModel.channelID）\n// DYYY 是启动注入、频道还没建；jinsb 是运行中注入，频道已建好，所以还要：\n// 1) 捕获 manager+原始参数，注入后主动重调 reload 触发过滤；\n// 2) 对现存顶栏文字视图 sweep，非推荐直接隐藏（立即生效，reload 后重建干净）。\nlet chanMgr=null, chanRaw=null, chanBusy=false;\nfunction chanKeep(m){\n  try{\n    const id=String(m.channelID()||\"\");\n    if(id===\"homepage_hot\") return true;\n    let t=\"\"; try{ t=String(m.channelTitle()||\"\"); }catch(e){}\n    if(!t){ try{ t=String(m.title()||\"\"); }catch(e){} }\n    return t.indexOf(\"推荐\")>=0;\n  }catch(e){ return false; }\n}\ntry{\n  hook(\"AWEFeedChannelManager\",\"reloadChannelWithChannelModels:currentChannelIDList:reloadType:selectedChannelID:\",(self,orig,models,ids,type,sel)=>{\n    try{\n      const list=models?Array.from(models):[];\n      const desc=list.map(m=>{ let id=\"?\",t=\"?\"; try{id=String(m.channelID());}catch(e){} try{t=String(m.channelTitle()||m.title()||\"\");}catch(e){} return id+\"(\"+t+\")\"; });\n      log(\"channel reload ids:\",desc.join(\",\"),\"| idList:\",ids?Array.from(ids).join(\",\"):\"null\",\"| sel:\",String(sel),\"| type:\",String(type));\n      if(!chanBusy){ chanMgr=self; chanRaw=[models,ids,type,sel]; }\n      if(!pref(\"entrance\")||!models) return orig(self,models,ids,type,sel);\n      const kept=list.filter(chanKeep);\n      if(kept.length===0){ log(\"channel whitelist empty, keep all\"); return orig(self,models,ids,type,sel); }\n      const keptIds=kept.map(m=>{ try{return String(m.channelID());}catch(e){return \"\";} }).filter(x=>x);\n      const newSel=keptIds.includes(String(sel))?sel:(keptIds[0]||sel);\n      log(\"channel kept:\",keptIds.join(\",\"),\"sel->\",String(newSel));\n      return orig(self,kept,keptIds,type,newSel);\n    }catch(e){ log(\"channel filter err\",String(e)); return orig(self,models,ids,type,sel); }\n  });\n}catch(e){ log(\"channel hook err\",String(e)); }\nfunction triggerChannelReload(){\n  if(!pref(\"entrance\")) return;\n  if(chanMgr&&chanRaw){\n    if(chanBusy) return; chanBusy=true;\n    try{ log(\"channel retrigger reload\"); chanMgr.reloadChannelWithChannelModels_currentChannelIDList_reloadType_selectedChannelID_(chanRaw[0],chanRaw[1],chanRaw[2],chanRaw[3]); }\n    catch(e){ log(\"channel retrigger err\",String(e)); }\n    chanBusy=false; return;\n  }\n  // 没捕获到 manager：试探单例入口（先 respondsToSelector 再调）\n  try{\n    const C=cls(\"AWEFeedChannelManager\"); if(!C){ log(\"channel manager class nil\"); return; }\n    for(const sel of [\"sharedManager\",\"sharedInstance\",\"manager\",\"defaultManager\",\"shared\"]){\n      try{\n        if(C.respondsToSelector_(sel)){ const m=C.call(sel); log(\"channel manager via\",sel,m?String(m.class()):\"nil\"); if(m){ chanMgr=m; } break; }\n      }catch(e){ log(\"channel probe\",sel,String(e)); }\n    }\n    if(chanMgr&&!chanRaw) log(\"channel manager got but no raw args, wait next reload / view sweep only\");\n    if(!chanMgr) log(\"channel manager not captured yet, view sweep only\");\n  }catch(e){ log(\"channel probe err\",String(e)); }\n}\nfunction sweepTopTabs(){\n  if(!pref(\"entrance\")) return;\n  try{\n    const vs=views(\"AWEHPTopTabItemTextContentView\");\n    const items=vs.map(v=>{\n      let label=\"\"; try{ const sup=v.superview(); if(sup) label=String(sup.accessibilityLabel()||\"\"); }catch(e){}\n      if(!label){ try{ label=String(v.contentText()||\"\"); }catch(e){} }\n      if(!label){ try{ label=String(v.accessibilityLabel()||\"\"); }catch(e){} }\n      let supCls=\"?\"; try{ supCls=String(v.superview().class()); }catch(e){}\n      return {v,label,supCls};\n    });\n    log(\"toptab sweep count\",items.length,items.map(i=>i.label+\"[\"+i.supCls+\"]\").join(\",\"));\n    if(!items.some(i=>i.label.indexOf(\"推荐\")>=0)){ log(\"toptab no 推荐 label found, hide none\"); return; }\n    for(const i of items){\n      const keep=i.label.indexOf(\"推荐\")>=0;\n      try{ const sup=i.v.superview(); if(sup){ sup.setHidden_(keep?0:1); sup.setAlpha_(keep?1:0); sup.setUserInteractionEnabled_(keep?1:0); } }catch(e){}\n      try{ i.v.setHidden_(keep?0:1); }catch(e){}\n    }\n  }catch(e){ log(\"toptab sweep err\",String(e)); }\n}\ntry{\n  hook(\"AWEHPTopTabItemTextContentView\",\"layoutSubviews\",(self,orig)=>{\n    orig(self);\n    if(!pref(\"entrance\")) return;\n    try{\n      let label=\"\"; const sup=self.superview(); if(sup) label=String(sup.accessibilityLabel()||\"\");\n      if(!label){ try{ label=String(self.contentText()||\"\"); }catch(e){} }\n      if(label&&label.indexOf(\"推荐\")<0){ if(sup){ sup.setHidden_(1); sup.setAlpha_(0); } self.setHidden_(1); }\n    }catch(e){}\n  });\n}catch(e){ log(\"toptab hook err\",String(e)); }\nfunction applyChannels(){ triggerChannelReload(); sweepTopTabs(); }\napplyChannels(); after(1,applyChannels); after(3,applyChannels); after(6,sweepTopTabs);\ntry{ onPrefs(()=>{ applyChannels(); after(1,sweepTopTabs); }); }catch(e){}\nlog(\"DouyinLite v1.6 ready\");\n// 隐藏底部+号发布按钮（DYYY 同法：button 工厂返回 nil + 现存按钮 sweep）\ntry{\n  hook(\"+AWENormalModeTabBarGeneralPlusButton\",\"button\",(self,orig)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self);\n  });\n  hook(\"+AWENormalModeTabBarGeneralPlusInnerButton\",\"buttonWithParams:\",(self,orig,p)=>{\n    if(pref(\"plusbtn\")) return null;\n    return orig(self,p);\n  });\n}catch(e){ log(\"plusbtn hook err\",String(e)); }\nfunction sweepPlus(){\n  if(!pref(\"plusbtn\")) return;\n  for(const cn of [\"AWENormalModeTabBarGeneralPlusButton\",\"AWENormalModeTabBarGeneralPlusInnerButton\"]){\n    const vs=views(cn); log(\"sweep\",cn,vs.length);\n    for(const v of vs){ try{ v.setHidden_(1); }catch(e){} }\n  }\n}\nsweepPlus(); after(2,sweepPlus);\n// 底栏居中+全屏透明（DYYY AWENormalModeTabBar layoutSubviews 同法）\nlet tabBarBusy=false;\nfunction layoutTabBar(bar){\n  if(pref(\"hidebottomnav\")||pref(\"clearscreen\")){ try{ bar.setHidden_(1); }catch(e){} return; }\n  try{ bar.setHidden_(0); }catch(e){}\n  if(tabBarBusy) return;\n  tabBarBusy=true;\n  try{\n    const subs=bar.subviews();\n    const bf=bar.frame();\n    if(pref(\"center\")){\n      const visible=[];\n      for(const v of subs){\n        const cn=String(v.class());\n        if(cn.indexOf(\"AWENormalModeTabBarGeneralButton\")>=0){\n          let label=\"\"; try{ label=String(v.accessibilityLabel()||\"\"); }catch(e){}\n          const hide=label.indexOf(\"商城\")>=0||label.indexOf(\"朋友\")>=0||(pref(\"hideshopentrance\")&&label.indexOf(\"商城\")>=0)||(pref(\"hideliveentrance\")&&label.indexOf(\"直播\")>=0);\n          try{ v.setHidden_(hide?1:0); v.setUserInteractionEnabled_(hide?0:1); }catch(e){}\n          if(!hide) visible.push(v);\n        }else if(cn.indexOf(\"PlusButton\")>=0||cn===\"UITabBarButton\"){\n          try{ v.setHidden_(1); v.setUserInteractionEnabled_(0); }catch(e){}\n        }\n      }\n      visible.sort((a,b)=>a.frame()[0]-b.frame()[0]);\n      if(visible.length>0){\n        const w=bf[2]/visible.length;\n        visible.forEach((v,i)=>{ const f=v.frame(); try{ v.setFrame_([i*w,f[1],w,f[3]]); }catch(e){} });\n      }\n    }\n    if(pref(\"fullscreen\")){\n      try{ const skin=bar.skinContainerView(); if(skin) skin.setHidden_(1); }catch(e){}\n      for(const v of subs){\n        const cn=String(v.class());\n        if(cn.indexOf(\"GeneralButton\")>=0||cn.indexOf(\"PlusButton\")>=0) continue;\n        const f=v.frame();\n        if(cn===\"_UIBarBackground\"||(cn===\"UIView\"&&Math.abs(f[3]-bf[3])<1)||(f[3]>0&&f[3]<1&&f[2]>300)){\n          try{ v.setHidden_(1); }catch(e){}\n        }\n      }\n    }\n  }catch(e){ log(\"tabbar err\",String(e)); }\n  tabBarBusy=false;\n}\ntry{\n  hook(\"AWENormalModeTabBar\",\"layoutSubviews\",(self,orig)=>{\n    orig(self);\n    if(pref(\"center\")||pref(\"fullscreen\")) layoutTabBar(self);\n  });\n}catch(e){ log(\"tabbar hook err\",String(e)); }\nfunction sweepTabBar(){\n  for(const bar of views(\"AWENormalModeTabBar\")){\n    try{ bar.setNeedsLayout(); bar.layoutIfNeeded(); layoutTabBar(bar); }catch(e){}\n  }\n}\nsweepTabBar(); after(2,sweepTabBar);\nlog(\"DouyinLite v1.6 ready\");\n// ===== v1.6 新增 =====\n// 视频快捷倍速（DYYY 同法：longPressFastSpeedValue 返回设定值 + 播放器应用倍速；\n// 悬浮倍速按钮需 ObjC target-action 回调，JS 桥做不了，用长按倍速+默认倍速代替）\nfunction speedVal(){ const s=Number(pref(\"speedval\")); return (s>0)?s:1.5; }\nfunction longSpeedVal(){ const s=Number(pref(\"longspeedval\")); return (s>0)?s:2; }\nfor(const cn of [\"AWEPlayInteractionSpeedController\",\"AWEDSpeedCoreContainer\",\"AWEDSpeedFeedContainer\",\"AWEDSpeedPinchContainer\",\"AFDPureModePageLongPressFastSpeedController\"]){\n  try{ hook(cn,\"longPressFastSpeedValue\",(self,orig)=> pref(\"longspeed\")?longSpeedVal():orig(self)); }catch(e){ log(\"speed hook err\",cn,String(e)); }\n}\nfor(const cn of [\"AWEAwemePlayVideoViewController\",\"AWEDPlayerFeedPlayerViewController\"]){\n  try{ hook(cn,\"prepareForDisplay\",(self,orig)=>{ const r=orig(self); if(pref(\"speed\")){ try{ self.setVideoControllerPlaybackRate_(speedVal()); }catch(e){} } return r; }); }catch(e){ log(\"speed apply err\",cn,String(e)); }\n}\n// 视频解析（复制直链）：保存到相册需下载+PHPhotoLibrary 的 block 回调，JS 桥传不了 block，做不了\nlet lastVideoURL=\"\";\nfunction captureVideoURL(vc){\n  try{\n    let model=null;\n    for(const k of [\"awemeModel\",\"model\",\"aweme\",\"currentAwemeModel\"]){ try{ model=vc.valueForKey_(k); if(model) break; }catch(e){} }\n    if(!model){ log(\"parse no model on\",String(vc.class())); return; }\n    try{ if(typeof captureCurrentModel===\"function\") captureCurrentModel(model,vc); }catch(e){}\n    let video=null; try{ video=model.video(); }catch(e){}\n    if(!video){ log(\"parse no video\"); return; }\n    let url=\"\";\n    try{ const pa=video.playAddr(); const list=pa.urlList(); if(list&&list.length) url=String(list[0]); }catch(e){}\n    if(!url){ try{ const models=video.bitrateModels(); if(models&&models.length){ const pa=models[models.length-1].valueForKey_(\"playAddr\"); const list=pa.urlList(); if(list&&list.length) url=String(list[0]); } }catch(e){} }\n    if(url&&url!==lastVideoURL){ lastVideoURL=url; log(\"parse url\",url);\n      if(pref(\"parse\")){ try{ cls(\"UIPasteboard\").generalPasteboard().setString_(url); log(\"parse copied to pasteboard\"); }catch(e){ log(\"parse copy err\",String(e)); } }\n    }\n  }catch(e){ log(\"parse err\",String(e)); }\n}\nfor(const cn of [\"AWEAwemePlayVideoViewController\",\"AWEDPlayerFeedPlayerViewController\"]){\n  try{ hook(cn,\"prepareForDisplay\",(self,orig)=>{ const r=orig(self); captureVideoURL(self); return r; }); }catch(e){}\n}\n// 图文内容播放控制（DYYY AutoPlay 同法：自动播放开关强制开）\ntry{ hook(\"AWEFeedIPhoneAutoPlayManager\",\"isAutoPlayOpen\",(self,orig)=> pref(\"noautoplay\")?0:((pref(\"imgauto\")||pref(\"autoplaynext\"))?1:orig(self))); }catch(e){}\ntry{ hook(\"AWEFeedModuleService\",\"getFeedIphoneAutoPlayState\",(self,orig)=> pref(\"noautoplay\")?0:((pref(\"imgauto\")||pref(\"autoplaynext\"))?1:orig(self))); }catch(e){}\ntry{ hook(\"AWEAwemeDetailTableViewController\",\"hasIphoneAutoPlaySwitch\",(self,orig)=> pref(\"noautoplay\")?0:((pref(\"imgauto\")||pref(\"autoplaynext\"))?1:orig(self))); }catch(e){}\n// 帧率显示（实时帧率需 CADisplayLink 回调，JS 桥做不了；显示屏幕最高刷新率）\nlet fpsLabel=null;\nfunction showFPS(){\n  try{\n    if(!pref(\"fps\")){ if(fpsLabel) fpsLabel.setHidden_(1); return; }\n    const screen=cls(\"UIScreen\").mainScreen();\n    let max=60; try{ max=screen.maximumFramesPerSecond(); }catch(e){}\n    if(!fpsLabel){\n      fpsLabel=cls(\"UILabel\").alloc().initWithFrame_([16,54,110,22]);\n      fpsLabel.setTextColor_(cls(\"UIColor\").whiteColor());\n      try{ fpsLabel.setBackgroundColor_(cls(\"UIColor\").colorWithWhite_alpha_(0,0.45)); }catch(e){}\n      try{ fpsLabel.setFont_(cls(\"UIFont\").systemFontOfSize_(12)); }catch(e){}\n      let win=null; try{ win=cls(\"UIApplication\").sharedApplication().keyWindow(); }catch(e){}\n      if(!win){ const ws=views(\"UIWindow\"); if(ws.length) win=ws[0]; }\n      if(win) win.addSubview_(fpsLabel); else { log(\"fps no window\"); fpsLabel=null; return; }\n    }\n    fpsLabel.setHidden_(0);\n    fpsLabel.setText_(\"屏幕最高 \"+max+\"Hz\");\n  }catch(e){ log(\"fps err\",String(e)); }\n}\nshowFPS(); after(2,showFPS); try{ onPrefs(showFPS); }catch(e){}\n// 隐藏部分评论按钮（DYYY 隐藏评论视图同法：短剧/定位/音乐/搜索等评论区入口）\nfor(const cn of [\"AWEShowPlayletCommentHeaderView\",\"AWECommentGuideLunaAnchorView\",\"AWECommentSearchAnchorView\",\"AWEPOIEntryAnchorView\"]){\n  try{ hook(cn,\"layoutSubviews\",(self,orig)=>{ orig(self); if(pref(\"hidecommentbtn\")){ try{ self.setHidden_(1); }catch(e){} } }); }catch(e){ log(\"hidecommentbtn err\",cn,String(e)); }\n}\nfunction sweepCommentBtns(){ if(!pref(\"hidecommentbtn\")) return;\n  for(const cn of [\"AWEShowPlayletCommentHeaderView\",\"AWECommentGuideLunaAnchorView\",\"AWECommentSearchAnchorView\",\"AWEPOIEntryAnchorView\"]){\n    for(const v of views(cn)){ try{ v.setHidden_(1); }catch(e){} }\n  }\n}\nsweepCommentBtns(); after(2,sweepCommentBtns);\n// 自定义评论颜色（评论区内的 UILabel 改色，颜色填十六进制如 FF0000）\nfunction hexColor(hex){\n  const h=String(hex||\"\").replace(\"#\",\"\");\n  if(!/^[0-9a-fA-F]{6}$/.test(h)) return null;\n  const r=parseInt(h.slice(0,2),16)/255, g=parseInt(h.slice(2,4),16)/255, b=parseInt(h.slice(4,6),16)/255;\n  try{ return cls(\"UIColor\").colorWithRed_green_blue_alpha_(r,g,b,1); }catch(e){ return null; }\n}\ntry{\n  hook(\"UILabel\",\"setText:\",(self,orig,t)=>{\n    try{\n      if(t&&typeof labelTextFilter===\"function\"){ const nt=labelTextFilter(self,String(t)); if(nt!==null&&nt!==undefined) t=nt; }\n    }catch(e){}\n    const r=orig(self,t);\n    try{ if(typeof labelStyleApply===\"function\") labelStyleApply(self,t); }catch(e){}\n    if(pref(\"commentcolor\")&&t){\n      try{\n        let v=self, inComment=false;\n        for(let i=0;i<8&&v;i++){ if(String(v.class()).indexOf(\"Comment\")>=0){ inComment=true; break; } v=v.superview(); }\n        if(inComment){ const c=hexColor(pref(\"commentcolorhex\")); if(c) self.setTextColor_(c); }\n      }catch(e){}\n    }\n    return r;\n  });\n}catch(e){ log(\"commentcolor err\",String(e)); }\n// 隐藏评论收藏入口（DYYY AWEFeedVideoButton 同法：按 accessibilityLabel 隐藏右侧评论/收藏按钮）\ntry{\n  hook(\"AWEFeedVideoButton\",\"layoutSubviews\",(self,orig)=>{\n    orig(self);\n    try{ const label=String(self.accessibilityLabel()||\"\");\n      const hide=(pref(\"hidecommentcollect\")&&(label===\"评论\"||label===\"收藏\"))||(pref(\"hidecommententry\")&&label===\"评论\")||(pref(\"hidelike\")&&label===\"点赞\")||(pref(\"hideshare\")&&label===\"分享\")||pref(\"clearscreen\");\n      self.setHidden_(hide?1:0); self.setUserInteractionEnabled_(hide?0:1);\n      if(pref(\"buttonpos\")){ const x=Number(pref(\"buttonposx\"))||0,y=Number(pref(\"buttonposy\"))||0; self.setTransform_([1,0,0,1,x,y]); }\n      if(pref(\"uialpha\")) self.setAlpha_(Math.max(0,Math.min(1,Number(pref(\"uialphaval\"))/100)));\n    }catch(e){}\n  });\n}catch(e){ log(\"hidecommentcollect err\",String(e)); }\nfunction sweepCommentCollect(){\n  for(const v of views(\"AWEFeedVideoButton\")){ try{ v.setNeedsLayout(); v.layoutIfNeeded(); }catch(e){} }\n}\nsweepCommentCollect(); after(2,sweepCommentCollect);\n// 文字转语音朗读（本地朗读设置里填的文字；发成语音气泡需 IM 发送接口，做不了）\nlet ttsSynth=null;\nfunction speakTTS(){\n  if(!pref(\"tts\")) return;\n  const text=String(pref(\"ttstext\")||\"\").trim(); if(!text) return;\n  try{\n    if(!ttsSynth) ttsSynth=cls(\"AVSpeechSynthesizer\").alloc().init();\n    const utt=cls(\"AVSpeechUtterance\").alloc().initWithString_(text);\n    try{ utt.setVoice_(cls(\"AVSpeechSynthesisVoice\").voiceWithLanguage_(\"zh-CN\")); }catch(e){}\n    ttsSynth.speakUtterance_(utt); log(\"tts speak\",text);\n  }catch(e){ log(\"tts err\",String(e)); }\n}\ntry{ onPrefs(speakTTS); }catch(e){}\nlog(\"DouyinLite v1.6 ready\");\n\n// ===== v1.6 模块化扩展（每模块 try/catch 隔离，异常只停用该模块）=====\nvar currentModel=null,currentInteraction=null,lastModelID=\"\",seenAwemeIDs={},watchedIDs={},capturedModels={},capturedOrder=[];\nvar commentRecords=[],commentSeen={},imRecords=[],imSeen={},latestDanmaku=\"\",latestStickerURL=\"\",progressLabel=null,infoLabel=null,lastProgressSave=0;\nfunction moduleRun(name,fn){ try{ fn(); log(\"module ok\",name); }catch(e){ log(\"module disabled\",name,String(e)); } }\nfunction safeVal(o,k){ if(!o) return null; try{ var v=o.valueForKey_(k); if(v!==null&&v!==undefined) return v; }catch(e){} try{ var m=k.replace(/:/g,\"_\"); if(typeof o[m]===\"function\") return o[m](); }catch(e){} return null; }\nfunction safeStr(o,k){ var v=safeVal(o,k); return (v===null||v===undefined)?\"\":String(v); }\nfunction safeNum(o,k){ var v=safeVal(o,k); var n=Number(v); return isNaN(n)?0:n; }\nfunction callSel(o,sel){ if(!o) return null; try{ if(o.respondsToSelector_&&!o.respondsToSelector_(sel)) return null; }catch(e){} try{ return o.call(sel); }catch(e){ try{ var m=sel.replace(/:/g,\"_\"); if(typeof o[m]===\"function\") return o[m](); }catch(e2){} } return null; }\nfunction prefList(key){ return String(pref(key)||\"\").split(/[,，\\n]/).map(function(x){return x.trim();}).filter(function(x){return x;}); }\nfunction containsAny(text,list){ text=String(text||\"\"); for(var i=0;i<list.length;i++){ if(list[i]&&text.indexOf(list[i])>=0) return true; } return false; }\nfunction copyText(text,label){ if(!text) { log(\"copy empty\",label||\"\"); return false; } try{ cls(\"UIPasteboard\").generalPasteboard().setString_(String(text)); log(\"copied\",label||\"\",String(text).slice(0,120)); recordCopyHistory(label||\"copy\",String(text)); return true; }catch(e){ log(\"copy err\",String(e)); return false; } }\nfunction defaultsGet(k){ try{ return cls(\"NSUserDefaults\").standardUserDefaults().objectForKey_(k); }catch(e){ return null; } }\nfunction defaultsSet(k,v){ try{ var d=cls(\"NSUserDefaults\").standardUserDefaults(); d.setObject_forKey_(v,k); d.synchronize(); }catch(e){ log(\"defaults set err\",String(e)); } }\nfunction recordCopyHistory(label,text){ try{ var h=String(defaultsGet(\"JQCopyHistory\")||\"\"); h=(new Date().toISOString()+\" \"+label+\" \"+text+\"\\n\"+h).slice(0,20000); defaultsSet(\"JQCopyHistory\",h); }catch(e){} }\nfunction urlFromModel(m){ if(!m) return \"\"; var list=safeVal(m,\"originURLList\")||safeVal(m,\"urlList\"); if(!list||!list.length) return \"\"; var best=\"\"; for(var i=0;i<list.length;i++){ var u=String(list[i]); if(u.indexOf(\"video_mp4\")>=0||u.indexOf(\".jpeg\")>=0||u.indexOf(\".mp3\")>=0) best=u; } return best||String(list[0]); }\nfunction authorOf(m){ return safeVal(m,\"author\"); }\nfunction modelIDOf(m){ return safeStr(m,\"itemID\")||safeStr(m,\"awemeId\")||safeStr(m,\"awemeID\"); }\nfunction bestBitrate(m,highest){ var v=safeVal(m,\"video\"); if(!v) return null; var models=safeVal(v,\"bitrateModels\"); if(!models||!models.length) return null; var best=null,bv=highest?-1:1e18; for(var i=0;i<models.length;i++){ var b=safeNum(models[i],\"bitrate\"); if(highest?b>bv:b<bv){ bv=b; best=models[i]; } } return best; }\nfunction videoURLOf(m,highest){ var v=safeVal(m,\"video\"); if(!v) return \"\"; var bm=bestBitrate(m,highest!==false); if(bm){ var u=urlFromModel(safeVal(bm,\"playAddr\")); if(u) return u; } return urlFromModel(safeVal(v,\"playURL\"))||urlFromModel(safeVal(v,\"h264URL\"))||urlFromModel(safeVal(v,\"playLowBitURL\")); }\nfunction coverURLOf(m){ var v=safeVal(m,\"video\"); return v?urlFromModel(safeVal(v,\"coverURL\")):\"\"; }\nfunction audioURLOf(m){ var mu=safeVal(m,\"music\"); return mu?urlFromModel(safeVal(mu,\"playURL\")):\"\"; }\nfunction albumURLsOf(m){ var arr=safeVal(m,\"albumImages\"),out=[]; if(arr) for(var i=0;i<arr.length;i++){ var list=safeVal(arr[i],\"urlList\"); if(list&&list.length){ var u=\"\"; for(var j=0;j<list.length;j++){ if(String(list[j]).indexOf(\".image\")<0){ u=String(list[j]); break; } } out.push(u||String(list[0])); } } return out; }\nfunction qualityURLsOf(m){ var v=safeVal(m,\"video\"),models=v?safeVal(v,\"bitrateModels\"):null,out=[]; if(models) for(var i=0;i<models.length;i++){ out.push((safeNum(models[i],\"bitrate\")||\"?\")+\" \"+urlFromModel(safeVal(models[i],\"playAddr\"))); } return out.filter(function(x){return x.length>4;}); }\nfunction profileLinkOf(m){ var a=authorOf(m); if(!a) return \"\"; var sec=safeStr(a,\"secUid\")||safeStr(a,\"sec_uid\")||safeStr(a,\"uid\")||safeStr(a,\"userID\"); if(sec) return \"https://www.douyin.com/user/\"+sec; return \"\"; }\nfunction fmtTime(ts){ ts=Number(ts); if(!ts) return \"\"; if(ts>1e12) ts/=1000; var d=new Date(ts*1000); function p(n){return (n<10?\"0\":\"\")+n;} return d.getFullYear()+\"-\"+p(d.getMonth()+1)+\"-\"+p(d.getDate())+\" \"+p(d.getHours())+\":\"+p(d.getMinutes())+\":\"+p(d.getSeconds()); }\nfunction captureCurrentModel(m,vc){ if(!m) return; currentModel=m; var id=modelIDOf(m); if(id){ watchedIDs[id]=1; if(!capturedModels[id]){ capturedModels[id]=m; capturedOrder.push(id); if(capturedOrder.length>300){ delete capturedModels[capturedOrder.shift()]; } } }\n  if(id&&id!==lastModelID){ lastModelID=id; log(\"current aweme\",id,safeStr(authorOf(m),\"nickname\"));\n    if(pref(\"copylink\")) copyText(safeStr(m,\"shareURL\")||videoURLOf(m),\"link\");\n    else if(pref(\"copytext\")) copyText(safeStr(m,\"descriptionString\"),\"text\");\n    else if(pref(\"copyid\")) copyText(safeStr(authorOf(m),\"shortID\"),\"douyinid\");\n    else if(pref(\"copyprofilelink\")) copyText(profileLinkOf(m)||safeStr(authorOf(m),\"shortID\"),\"profile\");\n  }\n  updateInfoLabel();\n}\nfunction shouldFilterAweme(m){ try{\n  var desc=safeStr(m,\"descriptionString\"),a=authorOf(m),nick=safeStr(a,\"nickname\"),sid=safeStr(a,\"shortID\"),refer=safeStr(m,\"referString\"),id=modelIDOf(m);\n  var isAd=false; try{ isAd=!!m.isAds(); }catch(e){}\n  var isLive=!!safeVal(m,\"cellRoom\")||safeStr(m,\"videoFeedTag\")===\"直播中\"; try{ if(m.isLive&&m.isLive()) isLive=true; }catch(e){}\n  if(pref(\"feed\")&&isAd) return true;\n  if(pref(\"searchad\")&&isAd&&refer.indexOf(\"search\")>=0) return true;\n  if(pref(\"liveadfilter\")&&isAd&&isLive) return true;\n  if(pref(\"filterlive\")&&isLive) return true;\n  if(pref(\"productpromo\")&&safeVal(m,\"ecommerceBelowLabel\")) return true;\n  if(pref(\"keywordfilter\")&&containsAny(desc,prefList(\"filterkeywords\"))) return true;\n  if(pref(\"dislikefilter\")&&containsAny(desc+\" \"+nick,prefList(\"dislikewords\"))) return true;\n  if(pref(\"userfilter\")&&(containsAny(nick,prefList(\"filterusers\"))||containsAny(sid,prefList(\"filterusers\")))) return true;\n  if(pref(\"topicfilter\")){ var topics=prefList(\"filtertopics\"); if(containsAny(desc,topics)) return true; var extras=safeVal(m,\"textExtras\"); if(extras) for(var i=0;i<extras.length;i++){ if(containsAny(safeStr(extras[i],\"hashtagName\"),topics)) return true; } }\n  if(pref(\"typefilter\")){ var types=prefList(\"filtertypes\"),t=String(safeNum(m,\"awemeType\")); if(types.indexOf(t)>=0) return true; if(types.indexOf(\"直播\")>=0&&isLive) return true; if(types.indexOf(\"图集\")>=0&&safeNum(m,\"awemeType\")===68) return true; try{ if(types.indexOf(\"图文\")>=0&&m.isNewTextMode&&m.isNewTextMode()) return true; }catch(e){} }\n  if(pref(\"marketingfilter\")&&containsAny(desc+\" \"+nick,prefList(\"marketingwords\"))) return true;\n  if(pref(\"lowqualityfilter\")){ var st=safeVal(m,\"statistics\"),digg=st?safeNum(st,\"diggCount\"):0,th=Number(pref(\"lowlikesthreshold\"))||0; if(th>0&&digg>0&&digg<th) return true; }\n  if(pref(\"repeatfilter\")&&id){ if(seenAwemeIDs[id]) return true; seenAwemeIDs[id]=1; }\n  if(pref(\"watchedfilter\")&&id&&watchedIDs[id]&&id!==lastModelID) return true;\n  if(id&&!capturedModels[id]){ capturedModels[id]=m; capturedOrder.push(id); if(capturedOrder.length>300) delete capturedModels[capturedOrder.shift()]; }\n  return false;\n}catch(e){ log(\"filter err\",String(e)); return false; } }\nfunction inCommentChain(v){ var x=v; for(var i=0;i<8&&x;i++){ if(String(x.class()).indexOf(\"Comment\")>=0) return true; try{x=x.superview();}catch(e){break;} } return false; }\nfunction inIMChain(v){ var x=v; for(var i=0;i<8&&x;i++){ var c=String(x.class()); if(c.indexOf(\"AWEIM\")>=0||c.indexOf(\"IMMessage\")>=0) return true; try{x=x.superview();}catch(e){break;} } return false; }\nfunction labelTextFilter(label,t){ var a=currentModel?authorOf(currentModel):null;\n  if(pref(\"hidenickname\")&&a&&t===safeStr(a,\"nickname\")) return \"\";\n  if(pref(\"hidedouyinid\")&&a&&(t===safeStr(a,\"shortID\")||t.indexOf(\"抖音号\")>=0)) return \"\";\n  if(pref(\"commentkeywordfilter\")&&inCommentChain(label)&&containsAny(t,prefList(\"commentfilterwords\"))) return \"\";\n  if(pref(\"imkeywordfilter\")&&inIMChain(label)&&containsAny(t,prefList(\"imfilterwords\"))) return \"\";\n  return t;\n}\nfunction labelStyleApply(label,t){ try{\n  var inC=inCommentChain(label),inIM=inIMChain(label);\n  if(inC&&pref(\"commentfont\")){ var sz=Number(pref(\"commentfontsize\"))||15; label.setFont_(cls(\"UIFont\").systemFontOfSize_(sz)); }\n  if(inC&&pref(\"commentsearch\")&&containsAny(t,prefList(\"commentkeyword\"))){ var c=hexColor(pref(\"commentcolorhex\")); if(c) label.setTextColor_(c); }\n  if(inIM&&pref(\"imfont\")){ label.setFont_(cls(\"UIFont\").systemFontOfSize_(Number(pref(\"imfontsize\"))||15)); var ic=hexColor(pref(\"imfontcolor\")); if(ic) label.setTextColor_(ic); }\n  if(pref(\"uifont\")&&!inC&&!inIM){ label.setFont_(cls(\"UIFont\").systemFontOfSize_(Number(pref(\"uifontsize\"))||15)); var uc=hexColor(pref(\"uifontcolor\")); if(uc) label.setTextColor_(uc); }\n}catch(e){} }\nfunction hideClasses(list,on){ for(var i=0;i<list.length;i++){ try{ var vs=views(list[i]); for(var j=0;j<vs.length;j++){ vs[j].setHidden_(on?1:0); vs[j].setUserInteractionEnabled_(on?0:1); } }catch(e){} } }\nfunction hookLayoutHide(classes,keyFn){ classes.forEach(function(cn){ try{ hook(cn,\"layoutSubviews\",(self,orig)=>{ orig(self); try{ var on=keyFn(); self.setHidden_(on?1:0); self.setUserInteractionEnabled_(on?0:1); }catch(e){} }); }catch(e){ log(\"hide hook err\",cn,String(e)); } }); }\nfunction overlayLabel(){ if(infoLabel) return infoLabel; try{ infoLabel=cls(\"UILabel\").alloc().initWithFrame_([12,86,360,66]); infoLabel.setTextColor_(cls(\"UIColor\").whiteColor()); infoLabel.setBackgroundColor_(cls(\"UIColor\").colorWithWhite_alpha_(0,0.45)); infoLabel.setFont_(cls(\"UIFont\").systemFontOfSize_(12)); infoLabel.setNumberOfLines_(0); var win=cls(\"UIApplication\").sharedApplication().keyWindow(); if(!win){ var ws=views(\"UIWindow\"); if(ws.length) win=ws[0]; } if(win) win.addSubview_(infoLabel); }catch(e){ log(\"overlay err\",String(e)); } return infoLabel; }\nfunction updateInfoLabel(){ try{ var on=pref(\"profileinfo\")||pref(\"progressenhance\"); var lb=overlayLabel(); if(!lb) return; if(!on||!currentModel){ lb.setHidden_(1); return; } var m=currentModel,a=authorOf(m),st=safeVal(m,\"statistics\");\n  var fans=safeNum(a,\"followerCount\")||safeNum(a,\"fansCount\")||safeNum(a,\"followersCount\");\n  lb.setHidden_(0); lb.setText_((safeStr(a,\"nickname\")||\"\")+\" 抖音号:\"+(safeStr(a,\"shortID\")||\"-\")+\"\\n发布:\"+(fmtTime(safeNum(m,\"createTime\"))||\"-\")+\" IP:\"+(safeStr(m,\"ipAttribution\")||safeStr(m,\"cityCode\")||\"-\")+\"\\n点赞:\"+(st?safeNum(st,\"diggCount\"):0)+(fans?\" 粉丝:\"+fans:\"\"));\n}catch(e){} }\nfunction copyCurrent(kind){ var m=currentModel; if(!m){ log(\"copy no current model\",kind); return; }\n  if(kind===\"nowatermark\"||kind===\"hdvideo\"||kind===\"livereplaycopy\") copyText(videoURLOf(m,true),kind);\n  else if(kind===\"batchdownload\") copyText([videoURLOf(m,true),coverURLOf(m),audioURLOf(m)].concat(albumURLsOf(m)).filter(function(x){return x;}).join(\"\\n\"),kind);\n  else if(kind===\"albumcopy\") copyText(albumURLsOf(m).join(\"\\n\"),kind);\n  else if(kind===\"covercopy\") copyText(coverURLOf(m),kind);\n  else if(kind===\"audiocopy\"||kind===\"extractaudio\") copyText(audioURLOf(m),kind);\n  else if(kind===\"qualityurls\") copyText(qualityURLsOf(m).join(\"\\n\"),kind);\n  else if(kind===\"copylink\") copyText(safeStr(m,\"shareURL\")||videoURLOf(m),kind);\n  else if(kind===\"copytext\") copyText(safeStr(m,\"descriptionString\"),kind);\n  else if(kind===\"copyid\") copyText(safeStr(authorOf(m),\"shortID\"),kind);\n  else if(kind===\"copyprofilelink\") copyText(profileLinkOf(m)||safeStr(authorOf(m),\"shortID\"),kind);\n}\nfunction capturedList(){ return capturedOrder.map(function(id){return capturedModels[id];}).filter(function(x){return x;}); }\nfunction worksExport(sortKey,keyword){ var list=capturedList(); if(keyword) list=list.filter(function(m){ return (safeStr(m,\"descriptionString\")+safeStr(authorOf(m),\"nickname\")).indexOf(keyword)>=0; });\n  if(sortKey===\"likes\") list.sort(function(x,y){ return safeNum(safeVal(y,\"statistics\"),\"diggCount\")-safeNum(safeVal(x,\"statistics\"),\"diggCount\"); });\n  if(sortKey===\"time\") list.sort(function(x,y){ return safeNum(y,\"createTime\")-safeNum(x,\"createTime\"); });\n  return list.map(function(m){ var a=authorOf(m),st=safeVal(m,\"statistics\"); return [safeStr(a,\"nickname\"),safeStr(a,\"shortID\"),fmtTime(safeNum(m,\"createTime\")),\"赞\"+(st?safeNum(st,\"diggCount\"):0),safeStr(m,\"descriptionString\"),videoURLOf(m,true)].join(\" | \"); }).join(\"\\n\"); }\nfunction onPrefsActions(){ try{\n  [\"nowatermark\",\"hdvideo\",\"batchdownload\",\"albumcopy\",\"covercopy\",\"audiocopy\",\"extractaudio\",\"qualityurls\",\"copylink\",\"copytext\",\"copyid\",\"copyprofilelink\",\"livereplaycopy\"].forEach(function(k){ if(pref(k)) copyCurrent(k); });\n  if(pref(\"copyhistory\")) copyText(String(defaultsGet(\"JQCopyHistory\")||\"\"),\"copyhistory\");\n  if(pref(\"commentbatchcopy\")) copyText(commentRecords.map(function(r){return r.text;}).join(\"\\n\"),\"commentbatch\");\n  if(pref(\"commentexport\")) copyText(commentRecords.map(function(r){return [r.author,r.time,r.text].join(\" | \");}).join(\"\\n\"),\"commentexport\");\n  if(pref(\"commentsearch\")){ var kw=prefList(\"commentkeyword\"); copyText(commentRecords.filter(function(r){return containsAny(r.text,kw);}).map(function(r){return r.author+\" | \"+r.text;}).join(\"\\n\"),\"commentsearch\"); }\n  if(pref(\"commentfavoriteexport\")) copyText(String(defaultsGet(\"JQCommentFavorites\")||\"\"),\"commentfavorites\");\n  if(pref(\"imbatchcopy\")||pref(\"imexport\")) copyText(imRecords.join(\"\\n\"),\"im\");\n  if(pref(\"imsearch\")){ var ik=prefList(\"imkeyword\"); copyText(imRecords.filter(function(t){return containsAny(t,ik);}).join(\"\\n\"),\"imsearch\"); }\n  if(pref(\"imstickercopy\")) copyText(latestStickerURL,\"imsticker\");\n  if(pref(\"quickreplycopy\")) copyText(String(pref(\"quickreplytext\")||\"\"),\"quickreply\");\n  if(pref(\"livedanmakucopy\")) copyText(latestDanmaku,\"danmaku\");\n  if(pref(\"profileworksbatch\")) copyText(worksExport(\"time\",\"\"),\"profileworks\");\n  if(pref(\"profileworkssort\")) copyText(worksExport(String(pref(\"profileworkssortkey\")||\"likes\"),\"\"),\"profileworkssort\");\n  if(pref(\"profileworksfilter\")) copyText(worksExport(\"time\",String(pref(\"profileworkskeyword\")||\"\")),\"profileworksfilter\");\n  if(pref(\"profilestats\")) copyText(worksExport(\"likes\",\"\"),\"profilestats\");\n  if(pref(\"followsearch\")){ var fk=String(pref(\"followkeyword\")||\"\"),seen={},out=[]; capturedList().forEach(function(m){ var a=authorOf(m),line=safeStr(a,\"nickname\")+\" | \"+safeStr(a,\"shortID\"); if((!fk||line.indexOf(fk)>=0)&&!seen[line]){seen[line]=1;out.push(line);} }); copyText(out.join(\"\\n\"),\"followsearch\"); }\n  if(pref(\"configbackup\")){ var keys=[\"splash\",\"feed\",\"entrance\",\"speed\",\"speedval\",\"longspeed\",\"longspeedval\",\"filterkeywords\",\"filterusers\",\"commentkeyword\",\"imkeyword\",\"livequalityname\"]; var obj={}; keys.forEach(function(k){ obj[k]=pref(k); }); copyText(JSON.stringify(obj),\"configbackup\"); }\n  applyAppearance(); sweepTabBar(); sweepCommentCollect(); updateInfoLabel();\n}catch(e){ log(\"onPrefsActions err\",String(e)); } }\nfunction applyAppearance(){ try{ var wins=views(\"UIWindow\"); for(var i=0;i<wins.length;i++){ if(pref(\"darkmode\")) wins[i].setOverrideUserInterfaceStyle_(2); else wins[i].setOverrideUserInterfaceStyle_(0); if(pref(\"uibgcolor\")){ var c=hexColor(pref(\"uibgcolorhex\")); if(c) wins[i].setBackgroundColor_(c); } } }catch(e){ log(\"appearance err\",String(e)); }\n  hideClasses([\"AWEPlayInteractionUserProfileContainerView\",\"AWEAdAvatarView\",\"AWEPlayInteractionFollowPromptView\"],!!pref(\"hideavatar\")||!!pref(\"clearscreen\"));\n  hideClasses([\"AWESearchEntranceView\",\"AWEHPSearchBubbleEntranceView\"],!!pref(\"hidesearchentrance\")||!!pref(\"clearscreen\"));\n  hideClasses([\"AWENormalModeTabBar\"],!!pref(\"hidebottomnav\")||!!pref(\"clearscreen\"));\n}\nmoduleRun(\"compat\",function(){ var names=[\"AWEAwemeModel\",\"AWEVideoModel\",\"AWEPlayInteractionViewController\",\"AWENormalModeTabBar\",\"AWEFeedVideoButton\",\"AWECommentModel\",\"AWEIMReusableCommonCell\",\"HTSLiveStreamQualityFragment\",\"IESLiveUserSeqlistFragment\",\"AWEDanmakuContentLabel\"]; names.forEach(function(n){ log(\"compat\",n,cls(n)?\"ok\":\"missing\"); }); });\nmoduleRun(\"capture\",function(){\n  try{ hook(\"AWEPlayInteractionViewController\",\"viewDidAppear:\",(self,orig,a)=>{ var r=orig(self,a); currentInteraction=self; captureCurrentModel(safeVal(self,\"model\"),self); return r; }); }catch(e){}\n  [\"AWEAwemePlayVideoViewController\",\"AWEDPlayerFeedPlayerViewController\",\"AWEDPlayerViewController_Merge\"].forEach(function(cn){ try{ hook(cn,\"viewDidAppear:\",(self,orig,a)=>{ var r=orig(self,a); var m=safeVal(self,\"awemeModel\")||safeVal(self,\"model\"); if(m) captureCurrentModel(m,self); return r; }); }catch(e){} });\n});\nmoduleRun(\"playback\",function(){\n  try{ hook(\"AWEAwemeStatusModel\",\"setListenVideoStatus:\",(self,orig,st)=>{ if(st===1&&(pref(\"bgplay\")||pref(\"lockplay\")||pref(\"audioonly\"))) st=2; return orig(self,st); }); }catch(e){}\n  try{ hook(\"AWEVideoModel\",\"playURL\",(self,orig)=>{ if(!pref(\"highestquality\")) return orig(self); var models=safeVal(self,\"bitrateModels\"); if(!models||!models.length) return orig(self); var best=null,bv=-1; for(var i=0;i<models.length;i++){ var b=safeNum(models[i],\"bitrate\"); if(b>bv){bv=b;best=models[i];} } var pa=best?safeVal(best,\"playAddr\"):null; return pa||orig(self); }); }catch(e){}\n  try{ hook(\"AWEVideoModel\",\"bitrateModels\",(self,orig)=>{ var arr=orig(self); if(!pref(\"highestquality\")||!arr||!arr.length) return arr; var best=null,bv=-1; for(var i=0;i<arr.length;i++){ var b=safeNum(arr[i],\"bitrate\"); if(b>bv){bv=b;best=arr[i];} } return best?[best]:arr; }); }catch(e){}\n  try{ hook(\"AWEAwemeModel\",\"isShowLandscapeEntryView\",(self,orig)=> pref(\"landscapeentry\")?1:orig(self)); }catch(e){}\n  [\"AWEPlayInteractionProgressController\",\"AWEDProgressCoreContainer\"].forEach(function(cn){ try{ hook(cn,\"updateProgressSliderWithTime:totalDuration:\",(self,orig,t,d)=>{ var r=orig(self,t,d); try{\n    if(pref(\"progressenhance\")){ var lb=overlayLabel(); if(lb&&currentModel){ lb.setHidden_(0); } log(\"progress\",Math.floor(t),\"/\",Math.floor(d)); }\n    if(pref(\"progressmemory\")&&currentModel&&Date.now()-lastProgressSave>5000){ lastProgressSave=Date.now(); defaultsSet(\"JQProgress_\"+modelIDOf(currentModel),String(t)); }\n    if(pref(\"skipending\")&&d>0&&d-t<=(Number(pref(\"skipendingseconds\"))||3)) log(\"skipending reached, no next-video API\");\n  }catch(e){} return r; }); }catch(e){} });\n  try{ hook(\"AWEFeedProgressSlider\",\"layoutSubviews\",(self,orig)=>{ orig(self); try{ if(pref(\"progressprecise\")){ self.setAlpha_(1); var f=self.frame(); if(f[3]<20) self.setFrame_([f[0],f[1]-(20-f[3])/2,f[2],20]); } }catch(e){} }); }catch(e){}\n  try{ hook(\"MTKView\",\"layoutSubviews\",(self,orig)=>{ orig(self); try{ if(pref(\"videorotate\")){ var a=(Number(pref(\"rotateangle\"))||90)*Math.PI/180; self.setTransform_([Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0]); } else self.setTransform_([1,0,0,1,0,0]); }catch(e){} }); }catch(e){}\n});\nmoduleRun(\"gesture\",function(){\n  try{ hook(\"AWEPlayInteractionViewController\",\"onPlayer:didDoubleClick:\",(self,orig,p,g)=>{ currentInteraction=self; captureCurrentModel(safeVal(self,\"model\"),self);\n    if(pref(\"doublecomment\")){ try{ self.performCommentAction(); }catch(e){ log(\"doublecomment err\",String(e)); } return; }\n    if(pref(\"doubledownload\")){ copyCurrent(\"nowatermark\"); return; }\n    if(pref(\"doublepause\")){ var done=false; [self,p].forEach(function(o){ if(done||!o) return; [\"togglePlayPause\",\"pauseVideo\",\"resumeVideo\",\"pause\",\"resume\",\"play\"].forEach(function(sel){ if(!done&&callSel(o,sel)!==null){ done=true; log(\"doublepause via\",sel); } }); }); if(done) return; log(\"doublepause no player method, fallback orig\"); }\n    return orig(self,p,g); }); }catch(e){ log(\"double hook err\",String(e)); }\n  try{ hook(\"AWEPlayInteractionViewController\",\"showDislikeOnVideo\",(self,orig)=>{ currentInteraction=self; captureCurrentModel(safeVal(self,\"model\"),self);\n    if(pref(\"longpresscopy\")){ copyText([safeStr(currentModel,\"shareURL\"),safeStr(currentModel,\"descriptionString\"),safeStr(authorOf(currentModel),\"shortID\")].filter(function(x){return x;}).join(\"\\n\"),\"longpresscopy\"); return; }\n    if(pref(\"profileopen\")){ var done=false; [\"performAvatarAction\",\"openAuthorProfile\",\"showUserProfile\",\"performUserProfileAction\",\"avatarButtonTapped\"].forEach(function(sel){ if(!done&&callSel(self,sel)!==null){ done=true; log(\"profileopen via\",sel); } }); if(done) return; log(\"profileopen no method\"); }\n    return orig(self); }); }catch(e){}\n});\nmoduleRun(\"interface\",function(){\n  hookLayoutHide([\"AWEPlayInteractionUserProfileContainerView\",\"AWEAdAvatarView\",\"AWEPlayInteractionFollowPromptView\"],function(){return !!pref(\"hideavatar\")||!!pref(\"clearscreen\");});\n  hookLayoutHide([\"AWESearchEntranceView\",\"AWEHPSearchBubbleEntranceView\"],function(){return !!pref(\"hidesearchentrance\")||!!pref(\"clearscreen\");});\n  [\"AWEFeedRootViewController\",\"IESLiveAudienceViewController\",\"AWEAwemeDetailTableViewController\",\"AFDPureModePageContainerViewController\"].forEach(function(cn){ try{ hook(cn,\"prefersStatusBarHidden\",(self,orig)=> (pref(\"immersive\")||pref(\"clearscreen\"))?1:orig(self)); }catch(e){} });\n  applyAppearance();\n});\nmoduleRun(\"comment\",function(){\n  try{ hook(\"AWECommentModel\",\"content\",(self,orig)=>{ var r=orig(self); try{ var a=safeVal(self,\"author\"),key=(safeStr(a,\"nickname\")+\"|\"+String(r||\"\")); if(r&&!commentSeen[key]){ commentSeen[key]=1; commentRecords.push({author:safeStr(a,\"nickname\"),time:fmtTime(safeNum(self,\"createTime\")),text:String(r)}); if(commentRecords.length>300) commentRecords.shift(); } }catch(e){} return r; }); }catch(e){}\n  try{ hook(\"_TtC33AWECommentLongPressPanelSwiftImpl32CommentLongPressPanelCopyElement\",\"elementTapped\",(self,orig)=>{ if(pref(\"commentcopy\")||pref(\"commentfavorite\")||pref(\"commentauthorcopy\")){ try{ var ctx=callSel(self,\"commentPageContext\"),c=ctx?callSel(ctx,\"selectdComment\"):null; if(!c&&ctx){ var pr=callSel(ctx,\"params\"); c=pr?callSel(pr,\"selectdComment\"):null; }\n    if(c){ var text=safeStr(c,\"content\"),a=safeVal(c,\"author\"); if(pref(\"commentcopy\")) copyText(text,\"comment\"); if(pref(\"commentauthorcopy\")) copyText(safeStr(a,\"nickname\")+\" | \"+safeStr(a,\"shortID\"),\"commentauthor\"); if(pref(\"commentfavorite\")){ var fav=String(defaultsGet(\"JQCommentFavorites\")||\"\"); defaultsSet(\"JQCommentFavorites\",(safeStr(a,\"nickname\")+\" | \"+text+\"\\n\"+fav).slice(0,20000)); } return; } }catch(e){ log(\"commentcopy err\",String(e)); } } return orig(self); }); }catch(e){}\n  try{ hook(\"_TtC33AWECommentLongPressPanelSwiftImpl37CommentLongPressPanelSaveImageElement\",\"elementTapped\",(self,orig)=>{ if(pref(\"commentimagecopy\")||pref(\"commentaudiocopy\")){ try{ var ctx=callSel(self,\"commentPageContext\"),c=ctx?callSel(ctx,\"selectdComment\"):null; if(!c&&ctx){ var pr=callSel(ctx,\"params\"); c=pr?callSel(pr,\"selectdComment\"):null; }\n    if(c){ var urls=[]; var imgs=safeVal(c,\"imageList\"); if(imgs) for(var i=0;i<imgs.length;i++){ urls.push(urlFromModel(safeVal(imgs[i],\"originUrl\"))||urlFromModel(safeVal(imgs[i],\"mediumUrl\"))); } var au=safeVal(c,\"audioModel\"); if(au) urls.push(safeStr(au,\"content\")); var st=safeVal(c,\"sticker\"); if(st) urls.push(urlFromModel(safeVal(st,\"staticURLModel\"))); copyText(urls.filter(function(x){return x;}).join(\"\\n\"),\"commentmedia\"); return; } }catch(e){ log(\"commentmedia err\",String(e)); } } return orig(self); }); }catch(e){}\n  try{ hook(\"+AWEDateTimeFormatter\",\"formattedDateForTimestamp:\",(self,orig,ts)=> pref(\"commenttime\")?(String(Math.floor(ts))+\" \"):orig(self,ts)); }catch(e){}\n  try{ hook(\"AWERLVirtualLabel\",\"setText:\",(self,orig,t)=>{ if(pref(\"commenttime\")&&t){ var m=String(t).match(/^(\\d{10,13})([\\s\\S]*)/); if(m) t=fmtTime(Number(m[1]))+m[2]; } return orig(self,t); }); }catch(e){}\n});\nmoduleRun(\"im\",function(){\n  function collectLabels(v,out,depth){ if(!v||depth>5) return; try{ if(String(v.class()).indexOf(\"Label\")>=0){ var t=safeStr(v,\"text\"); if(t) out.push(t); } var subs=v.subviews(); if(subs) for(var i=0;i<subs.length;i++) collectLabels(subs[i],out,depth+1); }catch(e){} }\n  try{ hook(\"AWEIMReusableCommonCell\",\"layoutSubviews\",(self,orig)=>{ orig(self); try{ var out=[]; collectLabels(self,out,0); out.forEach(function(t){ if(t.length>1&&!imSeen[t]){ imSeen[t]=1; imRecords.push(t); if(imRecords.length>300) imRecords.shift(); } });\n    var ctx=safeVal(self,\"currentContext\"),msg=ctx?safeVal(ctx,\"message\"):null; if(msg){ var u=safeStr(msg,\"animateURL\")||safeStr(msg,\"displayIconURL\")||urlFromModel(safeVal(msg,\"staticURLModel\")); if(u) latestStickerURL=u; }\n    if(pref(\"imbgfont\")){ var c=hexColor(pref(\"imbgcolor\")); if(c) self.setBackgroundColor_(c); }\n  }catch(e){} }); }catch(e){}\n  hookLayoutHide([\"AWEIMMessageTabOptPushBannerView\"],function(){return !!pref(\"immute\");});\n  try{ hook(\"AWELeftSideBarEntranceView\",\"setRedDot:\",(self,orig,v)=> orig(self,pref(\"immute\")?null:v)); }catch(e){}\n  try{ hook(\"AWELeftSideBarEntranceView\",\"setNumericalRedDot:\",(self,orig,v)=> orig(self,pref(\"immute\")?null:v)); }catch(e){}\n});\nmoduleRun(\"live\",function(){\n  try{ hook(\"AWELiveGuideElement\",\"enableAutoEnterRoom\",(self,orig)=> pref(\"liveautoexit\")?0:(pref(\"liveautoplay\")?1:orig(self))); }catch(e){}\n  try{ hook(\"AWELiveGuideElement\",\"enableNewAutoEnter\",(self,orig)=> pref(\"liveautoexit\")?0:(pref(\"liveautoplay\")?1:orig(self))); }catch(e){}\n  try{ hook(\"IESLiveUserSeqlistFragment\",\"refreshVerticalUserCount:horizontalUserCount:trueValue:\",(self,orig,v,h,t)=>{ if(pref(\"liverealcount\")&&t>0) return orig(self,String(t),String(t),t); return orig(self,v,h,t); }); }catch(e){}\n  try{ hook(\"HTSLiveStreamQualityFragment\",\"setupStreamQuality:\",(self,orig,a)=>{ var r=orig(self,a); if(!pref(\"livequality\")) return r; try{ var want=String(pref(\"livequalityname\")||\"超清\"),rank=[\"蓝光帧彩\",\"蓝光\",\"超清\",\"高清\",\"标清\"],qs=safeVal(self,\"streamQualityArray\")||callSel(self,\"getQualities\"); if(!qs||!qs.length) return r;\n    var names=[],idx={}; for(var i=0;i<qs.length;i++){ var n=safeStr(qs[i],\"name\"); names.push(n); idx[n]=i; } log(\"live qualities\",names.join(\",\"));\n    var ranks=names.map(function(n){return rank.indexOf(n);}).filter(function(x){return x>=0;}); var asc=true,desc=true; for(var j=1;j<ranks.length;j++){ if(ranks[j]<ranks[j-1]) desc=false; if(ranks[j]>ranks[j-1]) asc=false; }\n    function conv(i){ return (asc&&!desc)?(names.length-1-i):i; }\n    var use=idx[want]; if(use===undefined){ var pos=rank.indexOf(want); for(var p=pos+1;p<rank.length;p++){ if(idx[rank[p]]!==undefined){ use=idx[rank[p]]; break; } } }\n    if(use!==undefined){ try{ self.setResolutionWithIndex_isManual_beginChange_completion_(conv(use),1,null,null); }catch(e){ log(\"live quality set err\",String(e)); } }\n  }catch(e){ log(\"live quality err\",String(e)); } return r; }); }catch(e){}\n  hookLayoutHide([\"IESECLivePluginLayoutView\",\"IESECLiveCardSizeComponent\",\"IESECLiveGoodsCardView\",\"IESLiveBottomRightCardView\",\"IESLiveActivityBannnerView\",\"AWEPOILivePurchaseAtmosphereView\"],function(){return !!pref(\"liveadfilter\")||!!pref(\"liveclearscreen\");});\n  hookLayoutHide([\"IESLiveDanmakuVariousView\",\"IESLiveDanmakuSupremeView\"],function(){return !!pref(\"livedanmakuhide\")||!!pref(\"liveclearscreen\");});\n  hookLayoutHide([\"IESLiveHotMessageView\"],function(){return !!pref(\"livecommentfilter\")||!!pref(\"liveclearscreen\");});\n  hookLayoutHide([\"IESLiveLotteryAnimationViewNew\",\"IESLiveDynamicUserEnterView\",\"_TtC18IESLiveRevenueImpl32IESLiveSwiftDynamicUserEnterView\",\"_TtC18IESLiveRevenueImpl35IESLiveSwiftVideoLayerUserEnterView\",\"IESLiveStickerView\",\"IESLiveGroupLiveComponentView\"],function(){return !!pref(\"livegiftanimoff\")||!!pref(\"liveclearscreen\");});\n  try{ hook(\"HTSLiveDiggView\",\"setIconImageView:\",(self,orig,v)=> orig(self,pref(\"livegiftanimoff\")?null:v)); }catch(e){}\n  try{ hook(\"AWEDanmakuContentLabel\",\"setDanmakuText:\",(self,orig,t)=>{ var text=String(t||\"\"); if(text) latestDanmaku=text; if(pref(\"livedanmakufilter\")&&containsAny(text,prefList(\"livedanmakuwords\"))){ try{self.setHidden_(1);}catch(e){} return orig(self,\"\"); } return orig(self,t); }); }catch(e){}\n  try{ hook(\"AWEDanmakuContentLabel\",\"layoutSubviews\",(self,orig)=>{ orig(self); try{ if(pref(\"livedanmakufont\")){ self.setFont_(cls(\"UIFont\").systemFontOfSize_(Number(pref(\"livedanmakufontsize\"))||14)); var c=hexColor(pref(\"livedanmakucolor\")); if(c) self.setTextColor_(c); } }catch(e){} }); }catch(e){}\n  try{ hook(\"IESLiveAudienceViewController\",\"viewDidAppear:\",(self,orig,a)=>{ var r=orig(self,a); if(pref(\"livemute\")||pref(\"livebgmusic\")){ try{ var s=cls(\"AVAudioSession\").sharedInstance(); log(\"live audio session\",String(s.category())); if(pref(\"livemute\")){ try{s.setCategory_error_(\"AVAudioSessionCategoryAmbient\",null);}catch(e){} try{s.setActive_error_(0,null);}catch(e){} } }catch(e){ log(\"live mute err\",String(e)); } } return r; }); }catch(e){}\n});\ntry{ onPrefs(onPrefsActions); }catch(e){}\nafter(2,function(){ applyAppearance(); updateInfoLabel(); });\nlog(\"DouyinLite v1.6 ready\");\n"
+}
