@@ -1,0 +1,23 @@
+{
+ "id": "com.jq.wechattest",
+ "name": "微信测试",
+ "version": "1.0",
+ "author": "JQ",
+ "description": "测一下能不能注入",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "note_wx",
+   "kind": "note",
+   "title": "v1.0 · JQ"
+  },
+  {
+   "default": true,
+   "key": "wx_test",
+   "kind": "switch",
+   "title": "测试"
+  }
+ ],
+ "script": "// 微信测试 v1.0 · JQ\nlog(\"wechat test v1.0\");\n\nif (pref(\"wx_test\")) {\n  try {\n    hook(\"UIViewController\", \"viewDidLoad\", function (self, orig) {\n      orig();\n      try { log(\"viewDidLoad\", self.className()); } catch (e) {}\n    });\n    log(\"hook ok\");\n  } catch (e) {\n    log(\"hook fail\", String(e));\n  }\n}\n"
+}
