@@ -5,13 +5,13 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "1.6",
+   "version": "2.2",
    "author": "JQ",
-   "description": "抖音净化 v1.6：13分类，播放/下载直链/过滤/界面/手势/评论/私信/直播/主页。下载为复制直链。署名 JQ",
+   "description": "抖音去广告，界面清净点",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-1.6.json",
-   "sha256": "6d06bd1fc32dff9df859a990dbfef0a1e26804e0c26822f33adbbd40cdf52dca"
+   "file": "packages/com.jq.douyinlite-2.2.json",
+   "sha256": "b2f418254de9e39f19f9e02a2009c58afab30aacd1a3709e8fb542fe02fabff3"
   },
   {
    "id": "com.jq.fanqielite",
