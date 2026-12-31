@@ -1,0 +1,99 @@
+{
+ "id": "com.jq.douyinlite",
+ "name": "抖音净化",
+ "version": "2.5",
+ "author": "JQ",
+ "description": "抖音去广告",
+ "section": "Apps",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "key": "dy2_splash",
+   "title": "广告·去开屏",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_feed",
+   "title": "广告·去信息流",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_top",
+   "title": "界面·顶部清净点",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_bottom",
+   "title": "界面·底栏透明",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_comment",
+   "title": "界面·评论区清净",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_speed",
+   "title": "播放·长按倍速",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_speedval",
+   "title": "播放·倍速",
+   "kind": "slider",
+   "default": 2,
+   "min": 0.5,
+   "max": 3,
+   "step": 0.25
+  },
+  {
+   "key": "dy2_img",
+   "title": "播放·图文自动播放",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dy2_bg",
+   "title": "播放·后台播放",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dy2_live",
+   "title": "播放·别自己进直播",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dy2_copy",
+   "title": "下载·复制直链",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dy2_nowm",
+   "title": "下载·无水印",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dy2_recall",
+   "title": "消息·防撤回",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dy2_privacy",
+   "title": "隐私·藏头像昵称",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// 抖音净化 v2.5 · JQ\n// hook 点参考 DYYY、DY778\nlog(\"douyin v2.5\");\n\nvar installed = {};\nfunction on(clsName, sel, fn) {\n  var k = clsName + \"|\" + sel;\n  if (installed[k]) return;\n  try { if (hook(clsName, sel, fn)) installed[k] = 1; } catch (e) { log(\"hook fail\", clsName, sel); }\n}\nfunction run(name, fn) { try { fn(); } catch (e) { log(name, \"err\", String(e)); } }\n\n// 开屏广告\nrun(\"splash\", function () {\n  on(\"+TTAdSplashModel\", \"alloc\", function (self, orig) {\n    return pref(\"dy2_splash\") ? null : orig();\n  });\n});\n\n// 信息流广告\nrun(\"feed\", function () {\n  on(\"AWEAwemeModel\", \"initWithDictionary:error:\", function (self, orig) {\n    var r = orig();\n    if (r && pref(\"dy2_feed\")) {\n      try { if (r.isAds()) return null; } catch (e) {}\n    }\n    return r;\n  });\n  on(\"AWEOriginalAdModel\", \"init\", function (self, orig) {\n    return pref(\"dy2_feed\") ? null : orig();\n  });\n});\n\n// 顶部留推荐、直播、商城、团购\nvar chanMgr = null, chanArgs = null, chanBusy = false;\nvar keepTop = [\"推荐\", \"直播\", \"商城\", \"团购\"];\nfunction keepTitle(t) {\n  return keepTop.some(function (k) { return t.indexOf(k) >= 0; });\n}\nfunction keepChan(m) {\n  try {\n    if (String(m.channelID() || \"\") === \"homepage_hot\") return true;\n    var t = \"\";\n    try { t = String(m.channelTitle() || \"\"); } catch (e) {}\n    if (!t) { try { t = String(m.title() || \"\"); } catch (e) {} }\n    return keepTitle(t);\n  } catch (e) { return false; }\n}\nrun(\"top\", function () {\n  on(\"AWEFeedChannelManager\",\n     \"reloadChannelWithChannelModels:currentChannelIDList:reloadType:selectedChannelID:\",\n     function (self, orig, models, ids, type, sel) {\n       if (!chanBusy) { chanMgr = self; chanArgs = [models, ids, type, sel]; }\n       if (!pref(\"dy2_top\") || !models) return orig();\n       try {\n         var kept = Array.from(models).filter(keepChan);\n         if (!kept.length) return orig();\n         var keptIds = kept.map(function (m) {\n           try { return String(m.channelID()); } catch (e) { return \"\"; }\n         }).filter(Boolean);\n         log(\"top keep\", keptIds.join(\",\"));\n         return orig(kept, keptIds);\n       } catch (e) { return orig(); }\n     });\n  on(\"AWEHPTopTabItemTextContentView\", \"layoutSubviews\", function (self, orig) {\n    orig();\n    if (!pref(\"dy2_top\")) return;\n    try {\n      var sup = self.superview(), label = \"\";\n      if (sup) label = String(sup.accessibilityLabel() || \"\");\n      if (!label) { try { label = String(self.contentText() || \"\"); } catch (e) {} }\n      if (label && !keepTitle(label)) {\n        if (sup) { sup.setHidden_(1); sup.setAlpha_(0); }\n        self.setHidden_(1);\n        queueSweep();\n      }\n    } catch (e) {}\n  });\n});\nvar sweepQueued = false;\nfunction queueSweep() {\n  if (sweepQueued) return;\n  sweepQueued = true;\n  after(1, function () { sweepQueued = false; sweepTop(); });\n}\n// 藏掉的还占着位，留下的重新排一下，不然中间空一大块\nvar topOrig = {};\nfunction sweepTop() {\n  run(\"sweepTop\", function () {\n    var items = views(\"AWEHPTopTabItemTextContentView\").map(function (v) {\n      var label = \"\";\n      try { label = String(v.superview().accessibilityLabel() || \"\"); } catch (e) {}\n      if (!label) { try { label = String(v.contentText() || \"\"); } catch (e) {} }\n      var sup = null, f = null;\n      try { sup = v.superview(); f = sup.frame(); } catch (e) {}\n      return { v: v, sup: sup, label: label, f: f };\n    }).filter(function (i) { return i.sup && i.f && i.f[2] > 0; });\n    if (!items.some(function (i) { return keepTitle(i.label); })) return;\n    if (!pref(\"dy2_top\")) {\n      items.forEach(function (i) {\n        try {\n          i.sup.setHidden_(0); i.sup.setAlpha_(1); i.v.setHidden_(0);\n          if (topOrig[i.label]) i.sup.setFrame_(topOrig[i.label]);\n        } catch (e) {}\n      });\n      return;\n    }\n    var kept = [];\n    items.forEach(function (i) {\n      var keep = keepTitle(i.label);\n      try {\n        i.sup.setHidden_(keep ? 0 : 1);\n        i.sup.setAlpha_(keep ? 1 : 0);\n        i.v.setHidden_(keep ? 0 : 1);\n      } catch (e) {}\n      if (keep) {\n        if (!topOrig[i.label]) topOrig[i.label] = i.f;\n        kept.push(i);\n      }\n    });\n    if (kept.length < 2) return;\n    kept.sort(function (a, b) { return a.f[0] - b.f[0]; });\n    var maxGap = 0;\n    for (var j = 1; j < kept.length; j++) {\n      var gap = kept[j].f[0] - (kept[j - 1].f[0] + kept[j - 1].f[2]);\n      if (gap > maxGap) maxGap = gap;\n    }\n    if (maxGap <= 44) return;\n    var left = kept[0].f[0];\n    var last = kept[kept.length - 1].f;\n    var span = last[0] + last[2] - left;\n    var total = kept.reduce(function (s, i) { return s + i.f[2]; }, 0) + 20 * (kept.length - 1);\n    var x = left + (span - total) / 2;\n    kept.forEach(function (i) {\n      try { i.sup.setFrame_([x, i.f[1], i.f[2], i.f[3]]); } catch (e) {}\n      x += i.f[2] + 20;\n    });\n    log(\"top relayout\", kept.map(function (i) { return i.label; }).join(\",\"));\n  });\n}\nfunction fixTop() {\n  if (pref(\"dy2_top\") && chanMgr && chanArgs && !chanBusy) {\n    chanBusy = true;\n    try {\n      chanMgr.reloadChannelWithChannelModels_currentChannelIDList_reloadType_selectedChannelID_(\n        chanArgs[0], chanArgs[1], chanArgs[2], chanArgs[3]);\n    } catch (e) {}\n    chanBusy = false;\n  }\n  sweepTop();\n}\n\n// 底栏就透明一下，按钮原样留着\nvar barBusy = false;\nfunction layoutBar(bar) {\n  if (barBusy || !pref(\"dy2_bottom\")) return;\n  barBusy = true;\n  run(\"bar\", function () {\n    var subs = bar.subviews();\n    for (var i = 0; i < subs.length; i++) {\n      var v = subs[i], cn = String(v.class());\n      if (cn === \"_UIBarBackground\") {\n        try { v.setHidden_(1); } catch (e) {}\n      }\n    }\n    try { var skin = bar.skinContainerView(); if (skin) skin.setHidden_(1); } catch (e) {}\n  });\n  barBusy = false;\n}\nrun(\"bottom\", function () {\n  on(\"AWENormalModeTabBar\", \"layoutSubviews\", function (self, orig) {\n    orig();\n    layoutBar(self);\n  });\n});\nfunction sweepBar() {\n  views(\"AWENormalModeTabBar\").forEach(function (bar) {\n    try { bar.setNeedsLayout(); bar.layoutIfNeeded(); } catch (e) {}\n    layoutBar(bar);\n  });\n}\n\n// 长按倍速\nrun(\"speed\", function () {\n  [\"AWEPlayInteractionSpeedController\", \"AWEDSpeedCoreContainer\",\n   \"AWEDSpeedFeedContainer\", \"AWEDSpeedPinchContainer\",\n   \"AFDPureModePageLongPressFastSpeedController\"].forEach(function (cn) {\n    on(cn, \"longPressFastSpeedValue\", function (self, orig) {\n      if (!pref(\"dy2_speed\")) return orig();\n      var s = Number(pref(\"dy2_speedval\"));\n      return s > 0 ? s : 2;\n    });\n  });\n});\n\n// 复制当前视频直链，打开开关或者刷到下一条就复制\nvar lastURL = \"\";\nfunction grabURL(vc) {\n  run(\"grab\", function () {\n    var model = null;\n    [\"awemeModel\", \"model\", \"aweme\", \"currentAwemeModel\"].forEach(function (k) {\n      if (!model) { try { model = vc.valueForKey_(k); } catch (e) {} }\n    });\n    if (!model) return;\n    var video = null;\n    try { video = model.video(); } catch (e) {}\n    if (!video) return;\n    var url = \"\";\n    try {\n      var ms = video.bitrateModels(), best = null, bv = -1;\n      if (ms) for (var i = 0; i < ms.length; i++) {\n        var b = 0;\n        try { b = Number(ms[i].bitrate()) || 0; } catch (e) {}\n        if (b > bv) { bv = b; best = ms[i]; }\n      }\n      if (best) {\n        var l2 = best.valueForKey_(\"playAddr\").urlList();\n        if (l2 && l2.length) url = String(l2[0]);\n      }\n    } catch (e) {}\n    if (!url) {\n      try {\n        var list = video.playAddr().urlList();\n        if (list && list.length) url = String(list[0]);\n      } catch (e) {}\n    }\n    if (url && url !== lastURL) {\n      lastURL = url;\n      if (pref(\"dy2_copy\") || pref(\"dy2_nowm\")) copyURL();\n    }\n  });\n}\nfunction copyURL() {\n  if (!lastURL) return;\n  try {\n    cls(\"UIPasteboard\").generalPasteboard().setString_(lastURL);\n    log(\"copied\", lastURL);\n  } catch (e) {}\n}\nrun(\"copy\", function () {\n  [\"AWEAwemePlayVideoViewController\", \"AWEDPlayerFeedPlayerViewController\"]\n    .forEach(function (cn) {\n      on(cn, \"prepareForDisplay\", function (self, orig) {\n        var r = orig();\n        grabURL(self);\n        return r;\n      });\n    });\n});\n\n// 图文自动播放\nrun(\"img\", function () {\n  on(\"AWEFeedIPhoneAutoPlayManager\", \"isAutoPlayOpen\", function (self, orig) {\n    return pref(\"dy2_img\") ? 1 : orig();\n  });\n  on(\"AWEFeedModuleService\", \"getFeedIphoneAutoPlayState\", function (self, orig) {\n    return pref(\"dy2_img\") ? 1 : orig();\n  });\n});\n\n// 评论区里那些入口藏了\nrun(\"comment\", function () {\n  [\"AWEShowPlayletCommentHeaderView\", \"AWECommentGuideLunaAnchorView\",\n   \"AWECommentSearchAnchorView\", \"AWEPOIEntryAnchorView\"].forEach(function (cn) {\n    on(cn, \"layoutSubviews\", function (self, orig) {\n      orig();\n      if (pref(\"dy2_comment\")) { try { self.setHidden_(1); } catch (e) {} }\n    });\n  });\n});\n\n// 别自己进直播\nrun(\"live\", function () {\n  [\"enableAutoEnterRoom\", \"enableNewAutoEnter\"].forEach(function (sel) {\n    on(\"AWELiveGuideElement\", sel, function (self, orig) {\n      return pref(\"dy2_live\") ? 0 : orig();\n    });\n  });\n});\n\n// 后台播放\nrun(\"bg\", function () {\n  on(\"AWEAwemeStatusModel\", \"setListenVideoStatus:\", function (self, orig, st) {\n    if (pref(\"dy2_bg\") && st === 1) st = 2;\n    return orig(st);\n  });\n});\nfunction bgAudio() {\n  if (!pref(\"dy2_bg\")) return;\n  try {\n    var s = cls(\"AVAudioSession\").sharedInstance();\n    s.setCategory_error_(\"AVAudioSessionCategoryPlayback\", null);\n    s.setActive_error_(1, null);\n  } catch (e) {}\n}\n\n// 消息防撤回，类名参考 DY778\nrun(\"recall\", function () {\n  on(\"TIMXOMessage\", \"recalled\", function (self, orig) {\n    return pref(\"dy2_recall\") ? 0 : orig();\n  });\n  on(\"TIMXOMessage\", \"setRecalled:\", function (self, orig, v) {\n    if (pref(\"dy2_recall\") && v) return null;\n    return orig(v);\n  });\n  on(\"TIMXOMessage\", \"setRecalledContent:\", function (self, orig, v) {\n    if (pref(\"dy2_recall\")) return null;\n    return orig(v);\n  });\n});\n\n// 藏头像昵称\nvar privacyViews = [\"AWEPlayInteractionUserProfileContainerView\",\n                    \"AWEAdAvatarView\", \"AWEPlayInteractionFollowPromptView\"];\nrun(\"privacy\", function () {\n  privacyViews.forEach(function (cn) {\n    on(cn, \"layoutSubviews\", function (self, orig) {\n      orig();\n      try { self.setHidden_(pref(\"dy2_privacy\") ? 1 : 0); } catch (e) {}\n    });\n  });\n});\nfunction sweepPrivacy() {\n  privacyViews.forEach(function (cn) {\n    views(cn).forEach(function (v) {\n      try { v.setHidden_(pref(\"dy2_privacy\") ? 1 : 0); } catch (e) {}\n    });\n  });\n}\n\nfunction refresh() {\n  fixTop(); sweepBar(); sweepPrivacy(); bgAudio();\n  if (pref(\"dy2_copy\") || pref(\"dy2_nowm\")) copyURL();\n}\nrefresh();\nafter(1, refresh);\nafter(3, sweepTop);\ntry { onPrefs(refresh); } catch (e) {}\nlog(\"douyin v2.5 ready\");\n"
+}
