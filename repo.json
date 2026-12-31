@@ -1,6 +1,6 @@
 {
  "name": "JQ源",
- "description": "JQ的jinsb插件源。JS插件先天弱势，等完整版吧。",
+ "description": "JQ的jinsb插件源。JS插件先天弱势，等完整版吧。无所吊谓。",
  "packages": [
   {
    "id": "com.jq.douyinlite",
@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "418618e0694749973cb901d579a7010e861005ddd3aa60593cb5addb57e5891d"
+   "sha256": "51ef8acf3dfa28ba0e5615a5203ccfc55a3a82f9638caf18e864fb2ddeab8b75"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "a57ccb9515d4e4e068c691dfd62f0b42029dc687a28cdebd6698f754014759a2"
+   "sha256": "451e844bea2e95e0b834223d21d2cb61b5dd7d2c15ebd42c4be01d97c6e00685"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "8c59a43a4ba8b91e903b9c1ef4d062b3038f78f9c30a8cf787827d73077844ea"
+   "sha256": "ef559ed49be92e171862f795691d43359d83855dd1b701644de7371718b81a90"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,7 +44,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "5a3bc8a297b986837a9dbe062c5bdaa942aa6c32f849d6bb3185256de3c46b7b"
+   "sha256": "f81fb7d07fefa63e397c0455dafd235a5ddae0b55bfcc10cafb5cd4e7cc59148"
   },
   {
    "id": "com.jq.youtubelite",
@@ -55,7 +55,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.7.json",
-   "sha256": "4bf366bb905ae15b7ab86f6de243045e308ca879e61f391ff170855e1c326519"
+   "sha256": "2b3078ec7d486d022dda311de730e8a7a6a4774ee14f77e92055dae5a8899e6a"
   }
  ],
  "icon": "icon.png"
