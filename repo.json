@@ -15,24 +15,24 @@
   {
    "id": "com.jq.fanqielite",
    "name": "番茄净化",
-   "version": "1.1",
+   "version": "1.2",
    "author": "JQ",
    "description": "番茄小说去广告：开屏/阅读页/弹窗/视频贴片，隐藏赚钱入口/得金币/发帖按钮，屏蔽短剧红包，短剧高清保持",
    "section": "Apps",
    "app": "com.dragon.read",
-   "file": "packages/com.jq.fanqielite-1.1.json",
-   "sha256": "0d677df3cb45d2ed4982bdbe7cd4781a90aed24bb46dabde8113d573b39ea823"
+   "file": "packages/com.jq.fanqielite-1.2.json",
+   "sha256": "9a20ceb0c506e2c1c78db79abb595456591f478b5e6dc21e2071187f59d882b5"
   },
   {
    "id": "com.jq.wechatlite",
    "name": "微信增强",
-   "version": "1.0",
+   "version": "1.1",
    "author": "JQ",
    "description": "后台保活/掉线提醒/本地改字/修改步数/防撤回/退群监测（注入官版，关App失效）",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechatlite-1.0.json",
-   "sha256": "de87a27d3d30b9207acabb4694fc0a22e918576f39a264bd4aeaf2983ee79d07"
+   "file": "packages/com.jq.wechatlite-1.1.json",
+   "sha256": "fc6d4f32f6b45045f79944304baf681a6e168af1a03c42d2cc831182cc0c7411"
   }
  ],
  "icon": "icon.png"
