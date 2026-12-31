@@ -49,13 +49,13 @@
   {
    "id": "com.jq.zuimeilite",
    "name": "最美壁纸净化",
-   "version": "1.5",
+   "version": "1.6",
    "author": "JQ",
    "description": "最美壁纸去广告",
    "section": "Apps",
    "app": "com.iwall.bizhi",
-   "file": "packages/com.jq.zuimeilite-1.5.json",
-   "sha256": "bfd5113fe2adc477fd4161da4446cf32ac2f0bb5da9cd2a7b59a6f771efe17ff"
+   "file": "packages/com.jq.zuimeilite-1.6.json",
+   "sha256": "ed41d863b8ae8b9c4c14fc79756b955cc25b50bd868a10776fb4944526c0b834"
   }
  ],
  "icon": "icon.png"
