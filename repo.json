@@ -5,13 +5,13 @@
   {
    "id": "com.jq.douyinlite",
    "name": "抖音净化",
-   "version": "2.7",
+   "version": "2.8",
    "author": "JQ",
    "description": "抖音去广告",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.jq.douyinlite-2.7.json",
-   "sha256": "4b641eed9031e2bfe998f3dfa1ff25d2ac67e90f9a5920b3be3784ab879b7839"
+   "file": "packages/com.jq.douyinlite-2.8.json",
+   "sha256": "d6366c4e2528ee2ade59d7cb61da96cdb38c7409b0ab6bbe06d69c748e78f519"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "3e50ac4312433ab29e4f19e0258cabce1257bf8744150d6ec1f0734c0d536c33"
+   "sha256": "296d92490ee9286037b8a9c05cc5f47202e29ca34113f00ea0cdf6081d9d7095"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "54764712c2fa02bfcb5790ac285e94c721da05eaa394c2a5ed1f63feea8183d4"
+   "sha256": "cf693aeb298ffe399400d9410a86060eab3a6aef28254f5d090f48d729a2b216"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,7 +44,7 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "9ab4b6129ad62f34c68f204376bfe33259d2752c34eaf3fc46796d8dd096876c"
+   "sha256": "ca0c4db79f202cfa92a15888f128149bbc75228f0e277a3f7474d828bbab27cf"
   }
  ],
  "icon": "icon.png"
