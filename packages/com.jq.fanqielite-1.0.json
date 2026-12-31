@@ -1,0 +1,36 @@
+{
+ "id": "com.jq.fanqielite",
+ "name": "番茄净化",
+ "version": "1.0",
+ "author": "JQ",
+ "description": "番茄小说去广告：开屏/阅读页/弹窗/视频贴片，隐藏发帖按钮",
+ "section": "应用",
+ "app": "com.dragon.read",
+ "prefs": [
+  {
+   "key": "splash",
+   "label": "去开屏广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "reader",
+   "label": "去阅读页广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "popup",
+   "label": "去弹窗广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "postbtn",
+   "label": "隐藏发帖按钮",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// 番茄净化 v1.0 · JQ\nlog(\"FanqieLite v1.0 start\");\nconst turns=[];\nfunction block(key,clsName,sel,val){\n  try{ const t=always(clsName,sel,val); t.turn(!!pref(key)); turns.push([key,t]); }\n  catch(e){ log(\"block err\",clsName,sel,String(e)); }\n}\n// 发帖按钮：AB开关（研究确认）\nblock(\"postbtn\",\"+SSCommunityABTestHelper\",\"enableNewPostBookstoreEntranceV717\",0);\nonPrefs(()=>{ for(const [k,t] of turns) t.turn(!!pref(k)); });\nlog(\"FanqieLite v1.0 ready\");\n"
+}
