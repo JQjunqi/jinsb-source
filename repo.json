@@ -13,6 +13,17 @@
    "sha256": "d697ee7d51b0154a4e14ef3843a11a98401a748b14403761caf3841d91f1925b"
   },
   {
+   "id": "com.jq.douyinlite",
+   "name": "抖音净化",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "抖音去广告：开屏/信息流，隐藏直播商城入口和底部+号按钮",
+   "section": "Apps",
+   "app": "com.ss.iphone.ugc.Aweme",
+   "file": "packages/com.jq.douyinlite-1.0.json",
+   "sha256": "ef64e1bebeaabc578f7085f33aa5436d151ba5e9fa2071d020793fc6fff82c83"
+  },
+  {
    "id": "com.jq.fanqielite",
    "name": "番茄净化",
    "version": "1.4",
