@@ -23,6 +23,28 @@
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.4.json",
    "sha256": "36fabe36ac9aa64b32afdd1d47bbfa74e6f5632c488e7cdbb1777da57b4ea574"
+  },
+  {
+   "id": "com.jq.qimaolite",
+   "name": "七猫净化",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "七猫小说去广告：开屏/阅读页/弹窗插屏/视频/信息流横幅，隐藏章末卡片。放行load只拦show并补发回调，EnterPainting过渡广告页需手动关。署名 JQ",
+   "section": "Apps",
+   "app": "com.yueyou.cyreader",
+   "file": "packages/com.jq.qimaolite-1.0.json",
+   "sha256": "00b436f2e5105cbc39730ad849c49fe2b150c205197447eccd81e0643f377046"
+  },
+  {
+   "id": "com.jq.zuimeilite",
+   "name": "最美壁纸净化",
+   "version": "1.0",
+   "author": "JQ",
+   "description": "最美壁纸去广告：开屏/弹窗插屏/信息流/横幅/视频，AnyThink聚合+各渠道SDK拦截",
+   "section": "Apps",
+   "app": "com.iwall.bizhi",
+   "file": "packages/com.jq.zuimeilite-1.0.json",
+   "sha256": "c32deb86a8f85ba7324674bc84b87f053a7b7a7267947be6f6590aca42a124b5"
   }
  ],
  "icon": "icon.png"
