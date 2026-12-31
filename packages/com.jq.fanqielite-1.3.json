@@ -1,0 +1,72 @@
+{
+ "id": "com.jq.fanqielite",
+ "name": "番茄净化",
+ "version": "1.3",
+ "author": "JQ",
+ "description": "番茄小说去广告：开屏/阅读页/弹窗/视频贴片，隐藏赚钱入口/得金币/发帖按钮，屏蔽短剧红包，短剧高清保持",
+ "section": "Apps",
+ "app": "com.dragon.read",
+ "prefs": [
+  {
+   "default": true,
+   "key": "splash",
+   "kind": "switch",
+   "label": "去开屏广告"
+  },
+  {
+   "default": true,
+   "key": "reader",
+   "kind": "switch",
+   "label": "去阅读页广告"
+  },
+  {
+   "default": true,
+   "key": "popup",
+   "kind": "switch",
+   "label": "去弹窗广告"
+  },
+  {
+   "default": true,
+   "key": "video",
+   "kind": "switch",
+   "label": "去视频贴片广告"
+  },
+  {
+   "default": true,
+   "key": "entrance",
+   "kind": "switch",
+   "label": "隐藏广告入口"
+  },
+  {
+   "default": true,
+   "key": "earn",
+   "kind": "switch",
+   "label": "隐藏赚钱入口"
+  },
+  {
+   "default": true,
+   "key": "coin",
+   "kind": "switch",
+   "label": "隐藏得金币按钮"
+  },
+  {
+   "default": true,
+   "key": "redpacket",
+   "kind": "switch",
+   "label": "屏蔽短剧红包弹窗"
+  },
+  {
+   "default": true,
+   "key": "postbtn",
+   "kind": "switch",
+   "label": "隐藏发帖按钮"
+  },
+  {
+   "default": true,
+   "key": "dramaHD",
+   "kind": "switch",
+   "label": "短剧高清保持"
+  }
+ ],
+ "script": "// 番茄净化 v1.1 · JQ\n// hook 点来自 FanqieHook（7.4.5 类表核对，底本 iosrxwy/fanqiehehe MIT）\nlog(\"FanqieLite v1.1 start\");\nconst turns=[];\nfunction block(key,clsName,sel,val){\n  try{ if(pref(key)) always(clsName,sel,val); }\n  catch(e){ log(\"block err\",clsName,sel,String(e)); }\n}\n// 去开屏广告\nblock(\"splash\",\"BDASplashBaseView\",\"show\",0);\ntry{\n  hook(\"BDASplashControllerView\",\"splashViewReadyToShow\",(self,orig)=>{\n    if(!pref(\"splash\")) return orig(self);\n    try{ self.splashViewShowFinishedAnimation_(self.splashView()); }catch(e){}\n  });\n}catch(e){ log(\"splash hook err\",String(e)); }\n// 去阅读页广告\nblock(\"reader\",\"BDReaderViewController\",\"tryGetInsertedVC:fromPageContext:toPageContext:\",0);\nblock(\"reader\",\"SSAdTopViewManager\",\"isAdFreeByVip\",1);\nblock(\"reader\",\"SSAdTopViewManager\",\"shouldShowTopView\",0);\n// 去弹窗广告\nblock(\"popup\",\"SSAdReaderAlertManager\",\"isAdFreeByVip\",1);\nblock(\"popup\",\"SSAdReaderAlertManager\",\"shouldShowWithCurPageContext:targetPageContext:\",0);\n// 去视频贴片广告\nblock(\"video\",\"SSAdVideoPatchAdapterImpl\",\"isAdFreeByVip\",1);\nblock(\"video\",\"SSAdVideoPatchAdapterImpl\",\"showVideoPatchAdViewIfNeed\",0);\n// 隐藏广告入口\nfor(const cn of [\"SSAdReaderCommonEntranceView\",\"SSAdReaderCommonNewEntranceView\"]){\n  try{\n    hook(cn,\"initWithFrame:\",(self,orig,frame)=>{\n      const r=orig(self,frame);\n      if(pref(\"entrance\")&&r) r.setHidden_(1);\n      return r;\n    });\n  }catch(e){ log(\"entrance hook err\",cn,String(e)); }\n}\n// 隐藏赚钱入口（三套挂件）\nblock(\"earn\",\"SSWelfareGoldCoinPendantView\",\"showInView:topMargin:bottomMargin:horizontalMargin:originCenter:\",0);\nblock(\"earn\",\"SSWelfareCircleGoldCoinBoxView\",\"showInView:\",0);\nblock(\"earn\",\"SSWelfareGlobalPendantManager\",\"tryShowPendant\",0);\nblock(\"earn\",\"SSWelfareGlobalPendantManager\",\"addHoverView\",0);\nblock(\"earn\",\"SSWelfareGlobalPendantManager\",\"triggerKmpPendantIfNeededWithAttachView:\",0);\nblock(\"earn\",\"SSWelfareShortVideoPendantManager\",\"tryShowPendant\",0);\nblock(\"earn\",\"SSWelfareShortVideoPendantManager\",\"addHoverView\",0);\n// 屏蔽短剧红包弹窗\nblock(\"redpacket\",\"SSWelfareRedPacketPopupAdapter\",\"showBigRedPacketWithParams:model:flowContext:completion:\",0);\nblock(\"redpacket\",\"SSWelfareRedPacketPopupAdapter\",\"redPacketViewShow:showType:\",0);\nblock(\"redpacket\",\"BDUGWelfareRedPacketManager\",\"showBigRedPacketWithModel:showBlock:completion:\",0);\n// 隐藏得金币按钮\ntry{\n  hook(\"FQReaderTopView\",\"configInsertObjs\",(self,orig)=>{\n    orig(self);\n    if(!pref(\"coin\")) return;\n    try{\n      const objs=self.insertObjs();\n      if(!objs) return;\n      const kept=objs.filter(o=>{ const n=String(o.class()); return !n.includes(\"CoinBtn\")&&!n.includes(\"AdGoldView\"); });\n      if(kept.length!==objs.length) self.setInsertObjs_(kept);\n    }catch(e){}\n  });\n  hook(\"SSReaderTopViewCoinBtnInsertObject\",\"getInsertViewSize\",(self,orig)=>{\n    if(pref(\"coin\")) return [0,0];\n    return orig(self);\n  });\n}catch(e){ log(\"coin hook err\",String(e)); }\n// 短剧默认高清（选一次永久保持）\nblock(\"dramaHD\",\"FQVShortVideoSettingManager\",\"canUseHistoryResolution\",1);\nblock(\"dramaHD\",\"FQVShortVideoSettingManager\",\"cleanExpiredResolutionRecords\",0);\nblock(\"dramaHD\",\"FQVShortVideoSettingManager\",\"addSeriesIdToSetForResetResolution:\",0);\nblock(\"dramaHD\",\"+FQVShortVideoABTestHelper\",\"enableResolutionGlobalHistory\",1);\n// 发帖按钮：AB开关（研究确认）\nblock(\"postbtn\",\"+SSCommunityABTestHelper\",\"enableNewPostBookstoreEntranceV717\",0);\n\nlog(\"FanqieLite v1.1 ready\");\n// 发帖按钮组合：固化入口+显示路径+现存按钮sweep\nblock(\"postbtn\",\"SSBookStoreConfigAdapter\",\"solidifyBookstorePostEntrance\",0);\nhook(\"SSBookStoreNestedTabView\",\"showPublishButtonViewIfNeeded\",(self,orig)=>{ if(pref(\"postbtn\")) return; orig(self); });\nhook(\"SSBookStoreNestedTabView\",\"showCommunityPublishView\",(self,orig)=>{ if(pref(\"postbtn\")) return; orig(self); });\nfunction sweepPost(){\n  if(!pref(\"postbtn\")) return;\n  for(const cn of [\"SSCommunityPublishButton\",\"SSCTCommunityPublishButton\",\"SSCommunityPublishGuideView\"]){\n    const vs=views(cn); log(\"sweep\",cn,vs.length);\n    for(const v of vs){ try{ v.setHidden_(1); v.removeFromSuperview(); }catch(e){} }\n  }\n}\nsweepPost(); after(2,sweepPost);\n"
+}
