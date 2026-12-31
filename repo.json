@@ -11,7 +11,7 @@
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/com.jq.douyinlite-3.2.json",
-   "sha256": "62195d8dd966d6ee32f17447a7b03e004c185a6c20eef2c316b0440605dbd87a"
+   "sha256": "b6e7d9d4a973a2230de17ab3f1b09c3014978f4f8eccb1a5290fc723dd1de459"
   },
   {
    "id": "com.jq.fanqielite",
@@ -22,7 +22,7 @@
    "section": "Apps",
    "app": "com.dragon.read",
    "file": "packages/com.jq.fanqielite-1.5.json",
-   "sha256": "bf7c774ca511b0ff58ef95e18b9ecac3c3181ada2e90f45f517cb0f3725b2647"
+   "sha256": "06e9c9af76b7bb0a4467028b25455a9108721377c90d2cda69b241805577ee94"
   },
   {
    "id": "com.jq.qimaolite",
@@ -33,7 +33,7 @@
    "section": "Apps",
    "app": "com.yueyou.cyreader",
    "file": "packages/com.jq.qimaolite-1.2.json",
-   "sha256": "25128898181b630ad51ad100acd854bdfc21fe82da92769b17354ba2145b3da6"
+   "sha256": "665abd4fe7a28eb27e07195c94bde26f0088df7325adaa501f9340a568dcf098"
   },
   {
    "id": "com.jq.spotifylite",
@@ -44,18 +44,18 @@
    "section": "Apps",
    "app": "com.spotify.client",
    "file": "packages/com.jq.spotifylite-1.1.json",
-   "sha256": "cd49f377b556fd38bf1ef0d555fd391e7681a3283ca082014a822ebd65ffb18e"
+   "sha256": "4fb1d205b8ee9f142bb4ea36fd389779d95c263aa82c6aa60033287565978c2f"
   },
   {
    "id": "com.jq.wechattest",
    "name": "微信增强",
-   "version": "2.1",
+   "version": "2.3",
    "author": "JQ",
    "description": "微信增强",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.jq.wechattest-2.1.json",
-   "sha256": "abd57d2cfe3f5aecd000b2d84382fd87fc9c0beeb7e0f5848183566bf7c40d1f"
+   "file": "packages/com.jq.wechattest-2.3.json",
+   "sha256": "74ca8426505abc5d16d0e9b0e9e67032f09333fa8cecf584e6306f9429a3fde4"
   },
   {
    "id": "com.jq.youtubelite",
@@ -66,7 +66,7 @@
    "section": "Apps",
    "app": "com.google.ios.youtube",
    "file": "packages/com.jq.youtubelite-1.6.json",
-   "sha256": "cfc210b57ffb771396a5a4ce86f53c98d305f93d68f40aabec60d431b1647d5c"
+   "sha256": "2c1fc803dd2d3a014725b6ac8881192c00cc7d2d2815a24cd0594a0e2248b158"
   }
  ],
  "icon": "icon.png"
